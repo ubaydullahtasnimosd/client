@@ -1,4 +1,5 @@
 const brandName = "উবায়দুল্লাহ তাসনিম";
+const defaultDescription = "উবায়দুল্লাহ তাসনিম এর অফিসিয়াল ওয়েবসাইট।";
 
 const escapeHtml = (value = "") =>
   String(value)
@@ -15,6 +16,13 @@ const absoluteUrl = (value, origin) => {
     return new URL("/logo.webp", origin).href;
   }
 };
+
+const normalizeDescription = (value, fallback) =>
+  String(value || fallback)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 300);
 
 const getPreviewData = (contentType, item) => {
   if (contentType === "book") {
@@ -37,20 +45,24 @@ const getPreviewData = (contentType, item) => {
 
 const html = ({ title, description, image, url, type }) => {
   const pageTitle = `${title} | ${brandName}`;
-  const safeDescription = description.replace(/\s+/g, " ").trim().slice(0, 300);
+  const safeDescription = normalizeDescription(description, defaultDescription);
 
   return `<!doctype html>
 <html lang="bn">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(pageTitle)}</title>
     <meta name="description" content="${escapeHtml(safeDescription)}" />
     <link rel="canonical" href="${escapeHtml(url)}" />
     <meta property="og:type" content="${escapeHtml(type)}" />
+    <meta property="og:site_name" content="${escapeHtml(brandName)}" />
+    <meta property="og:locale" content="bn_BD" />
     <meta property="og:title" content="${escapeHtml(pageTitle)}" />
     <meta property="og:description" content="${escapeHtml(safeDescription)}" />
     <meta property="og:url" content="${escapeHtml(url)}" />
     <meta property="og:image" content="${escapeHtml(image)}" />
+    <meta property="og:image:secure_url" content="${escapeHtml(image)}" />
     <meta property="og:image:alt" content="${escapeHtml(title)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
@@ -62,10 +74,12 @@ const html = ({ title, description, image, url, type }) => {
 };
 
 const isSocialCrawler = (userAgent = "") =>
-  /facebookexternalhit|facebot|twitterbot|whatsapp|telegrambot/i.test(userAgent);
+  /facebookexternalhit|facebot|whatsapp|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|embedly|quora link preview|vkshare|skypeuripreview/i.test(userAgent);
 
 export default async function handler(request, response) {
-  const { contentType, id } = request.query;
+  const requestUrl = new URL(request.url, "http://localhost");
+  const contentType = request.query?.contentType || requestUrl.searchParams.get("contentType");
+  const id = request.query?.id || requestUrl.searchParams.get("id");
   const apiBaseUrl =
     globalThis.process?.env?.VITE_API_BASE_URL ||
     globalThis.process?.env?.API_BASE_URL;
@@ -103,15 +117,17 @@ export default async function handler(request, response) {
     const item = await apiResponse.json();
     const preview = getPreviewData(contentType, item);
     const path = contentType === "book" ? `/books/${id}` : `/articles/${id}`;
+    const image = absoluteUrl(preview.image, origin);
+    const url = `${origin}${path}`;
 
     response.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
     response.setHeader("Content-Type", "text/html; charset=utf-8");
-    response.setHeader("X-Robots-Tag", "noindex, nofollow");
+    response.setHeader("X-Robots-Tag", "index, follow");
     response.status(200).send(
       html({
         ...preview,
-        image: absoluteUrl(preview.image, origin),
-        url: `${origin}${path}`,
+        image,
+        url,
       }),
     );
   } catch {
