@@ -7,6 +7,12 @@ body {
   scroll-behavior: smooth;
 }
 
+html[lang="en"],
+html[lang="en"] body,
+html[lang="en"] [class*="Noto_Serif_Bengali"] {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
 @keyframes skeleton-shimmer {
   0% {
     transform: translateX(-100%);

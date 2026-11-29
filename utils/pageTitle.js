@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useTranslation } from "../locales/i18n";
 
 const upsertMeta = (attribute, key, content) => {
   let element = document.head.querySelector(`meta[${attribute}="${key}"]`);
@@ -33,11 +34,14 @@ const toAbsoluteUrl = (value, fallback) => {
 };
 
 const PageTitle = ({ title, description, image, url, type = "website" }) => {
+  const { t } = useTranslation("common");
+
   useEffect(() => {
-    const brandName = "উবায়দুল্লাহ তাসনিম";
+    const brandName = t("brandName", "উবায়দুল্লাহ তাসনিম");
     const pageTitle = title === brandName ? brandName : `${title} | ${brandName}`;
     const pageUrl = url || window.location.href;
-    const pageDescription = description || "উবায়দুল্লাহ তাসনিম এর অফিসিয়াল ওয়েবসাইট।";
+    const pageDescription =
+      description || t("siteDescription", "উবায়দুল্লাহ তাসনিম এর অফিসিয়াল ওয়েবসাইট।");
     const pageImage = toAbsoluteUrl(image, `${window.location.origin}/logo.webp`);
 
     document.title = pageTitle;
@@ -54,7 +58,7 @@ const PageTitle = ({ title, description, image, url, type = "website" }) => {
     upsertMeta("name", "twitter:description", pageDescription);
     upsertMeta("name", "twitter:image", pageImage);
     upsertCanonical(pageUrl);
-  }, [title, description, image, url, type]);
+  }, [title, description, image, url, type, t]);
 
   return null;
 };

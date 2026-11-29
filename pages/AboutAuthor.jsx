@@ -56,54 +56,55 @@ const SectionHeader = ({ badge, title, subtitle, align = "center" }) => (
 );
 
 // Online book stores list
-const bookStores = [
+const getBookStores = (t) => [
   {
-    name: "রকমারি.কম",
+    name: t("stores.rokomari.name", "রকমারি.কম"),
     domain: "rokomari.com",
     href: "https://www.rokomari.com/book/author/78295/ubayodullah-tasnim",
-    badge: "শীর্ষ অনলাইন শপ",
-    description: "দেশজুড়ে ক্যাশ অন ডেলিভারিতে রকমারি থেকে সহজেই অর্ডার করুন।",
+    badge: t("stores.rokomari.badge", "শীর্ষ অনলাইন শপ"),
+    description: t("stores.rokomari.description", "দেশজুড়ে ক্যাশ অন ডেলিভারিতে রকমারি থেকে সহজেই অর্ডার করুন।"),
   },
   {
-    name: "ওয়াফি লাইফ",
+    name: t("stores.wafilife.name", "ওয়াফি লাইফ"),
     domain: "wafilife.com",
     href: "https://www.wafilife.com/ramadan-package/dp/913631",
-    badge: "ইসলামিক বই",
-    description: "ইসলামিক ও মননশীল বইয়ের নির্ভরযোগ্য অনলাইন বুকস্টোর।",
+    badge: t("stores.wafilife.badge", "ইসলামিক বই"),
+    description: t("stores.wafilife.description", "ইসলামিক ও মননশীল বইয়ের নির্ভরযোগ্য অনলাইন বুকস্টোর।"),
   },
   {
-    name: "কিতাবঘর",
+    name: t("stores.kitabghor.name", "কিতাবঘর"),
     domain: "kitabghor.com",
     href: "https://www.kitabghor.com/products/details/aa998903558311efb60a2a6c60b8696b/fire-elo-ramadan.html",
-    badge: "অনলাইন বুকস্টোর",
-    description: "কিতাবঘর থেকে দ্রুত ডেলিভারিতে বই সংগ্রহ করতে পারেন।",
+    badge: t("stores.kitabghor.badge", "অনলাইন বুকস্টোর"),
+    description: t("stores.kitabghor.description", "কিতাবঘর থেকে দ্রুত ডেলিভারিতে বই সংগ্রহ করতে পারেন।"),
   },
   {
-    name: "বইবাজার",
+    name: t("stores.boibazar.name", "বইবাজার"),
     domain: "boibazar.com",
     href: "https://www.boibazar.com/author-books/ubaidullah-tasnim",
-    badge: "বইয়ের বিশাল সম্ভার",
-    description: "বইবাজারের মাধ্যমে দেশের যেকোনো প্রান্ত থেকে অর্ডার করুন।",
+    badge: t("stores.boibazar.badge", "বইয়ের বিশাল সম্ভার"),
+    description: t("stores.boibazar.description", "বইবাজারের মাধ্যমে দেশের যেকোনো প্রান্ত থেকে অর্ডার করুন।"),
   },
   {
-    name: "নিয়ামাহ শপ",
+    name: t("stores.niyamah.name", "নিয়ামাহ শপ"),
     domain: "niyamahshop.com",
     href: "https://www.niyamahshop.com/book-author/উবায়দুল্লাহ-তাসনিম/",
-    badge: "ইসলামিক লাইফস্টাইল",
-    description: "নিয়ামাহ শপ থেকে সহজেই লেখকের বইগুলো সংগ্রহ করা যাবে।",
+    badge: t("stores.niyamah.badge", "ইসলামিক লাইফস্টাইল"),
+    description: t("stores.niyamah.description", "নিয়ামাহ শপ থেকে সহজেই লেখকের বইগুলো সংগ্রহ করা যাবে।"),
   },
   {
-    name: "অফিসিয়াল বুক ক্যাটালগ",
-    domain: "এই ওয়েবসাইটের বই তালিকা",
+    name: t("stores.catalog.name", "অফিসিয়াল বুক ক্যাটালগ"),
+    domain: t("stores.catalog.domain", "এই ওয়েবসাইটের বই তালিকা"),
     href: "/books",
     isInternal: true,
-    badge: "সম্পূর্ণ তালিকা",
-    description: "লেখকের সকল প্রকাশিত বইয়ের বিবরণ, সূচিপত্র ও বিস্তারিত রিভিউ পড়ুন।",
+    badge: t("stores.catalog.badge", "সম্পূর্ণ তালিকা"),
+    description: t("stores.catalog.description", "লেখকের সকল প্রকাশিত বইয়ের বিবরণ, সূচিপত্র ও বিস্তারিত রিভিউ পড়ুন।"),
   },
 ];
 
 export const AboutAuthor = () => {
-  const { t } = useTranslation("about");
+  const { t, localePath } = useTranslation("about");
+  const bookStores = getBookStores(t);
   const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["aboutAuthor"],
     queryFn: async () => {
@@ -212,7 +213,10 @@ export const AboutAuthor = () => {
 
                 {/* Roles Pills */}
                 <div className="mt-6 flex flex-wrap justify-center lg:justify-start gap-2">
-                  {["লেখক", "অনুবাদক", "শিক্ষক"].map((role) => (
+                  {(Array.isArray(t("roles", null))
+                    ? t("roles", ["লেখক", "অনুবাদক", "শিক্ষক"])
+                    : ["লেখক", "অনুবাদক", "শিক্ষক"]
+                  ).map((role) => (
                     <span
                       key={role}
                       className={cx(
@@ -245,12 +249,10 @@ export const AboutAuthor = () => {
                     </div>
                     <div className="flex-1">
                       <p className="text-base sm:text-lg italic text-slate-800  font-['Noto_Serif_Bengali',_serif] leading-relaxed sm:leading-8">
-                        কলমের আঁচড়েই বলে যেতে চান স্বপ্ন ও সম্ভাবনার কথা, আলো এবং
-                        ভালোর কথা। মানুষের মনের গহীনে আলো জ্বালাতে চান শব্দের মশাল
-                        দিয়ে।
+                        {t("quote", "কলমের আঁচড়েই বলে যেতে চান স্বপ্ন ও সম্ভাবনার কথা, আলো এবং ভালোর কথা। মানুষের মনের গহীনে আলো জ্বালাতে চান শব্দের মশাল দিয়ে।")}
                       </p>
                       <p className="mt-3 text-xs sm:text-sm font-semibold text-[#E5A93C]">
-                        — উবায়দুল্লাহ তাসনিম
+                        {t("quoteAuthor", "— উবায়দুল্লাহ তাসনিম")}
                       </p>
                     </div>
                   </div>
@@ -259,19 +261,19 @@ export const AboutAuthor = () => {
                 {/* Direct Action Buttons matching Home Page */}
                 <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5 sm:gap-4">
                   <Link
-                    to="/books"
+                    to={localePath("/books")}
                     className="inline-flex items-center justify-center gap-2  border border-[#E5A93C] bg-[#E5A93C] px-7 py-3 text-sm sm:text-base font-semibold text-stone-950 shadow-md transition-all duration-200 hover:bg-[#d6982b] hover:border-[#d6982b]"
                   >
                     <FiShoppingBag className="h-4 w-4" />
-                    <span>বই ও প্রকাশনাসমূহ</span>
+                    <span>{t("booksBtn", "বই ও প্রকাশনাসমূহ")}</span>
                   </Link>
 
                   <Link
-                    to="/articles"
+                    to={localePath("/articles")}
                     className="inline-flex items-center justify-center gap-2  border border-stone-300 bg-white px-7 py-3 text-sm sm:text-base font-medium text-stone-900 shadow-xs transition-all duration-200 hover:border-[#E5A93C] hover:text-[#E5A93C]   "
                   >
                     <FiBookOpen className="h-4 w-4" />
-                    <span>প্রবন্ধ-নিবন্ধ পড়ুন</span>
+                    <span>{t("articlesBtn", "প্রবন্ধ-নিবন্ধ পড়ুন")}</span>
                   </Link>
                 </div>
               </div>
@@ -283,9 +285,9 @@ export const AboutAuthor = () => {
       {/* SECTION 3: WHERE TO BUY BOOKS (bg-white) */}
       <SectionShell id="purchase-sources" className="bg-white ">
         <SectionHeader
-          badge="বই সংগ্রহ"
-          title="কোথায় পাবেন উবায়দুল্লাহ তাসনিম এর বইসমূহ?"
-          subtitle="দেশজুড়ে যেকোনো বইয়ের স্টোর ও শীর্ষস্থানীয় অনলাইন বুকশপগুলো থেকে ঘরে বসেই সংগ্রহ করুন"
+          badge={t("storesBadge", "বই সংগ্রহ")}
+          title={t("storesTitle", "কোথায় পাবেন উবায়দুল্লাহ তাসনিম এর বইসমূহ?")}
+          subtitle={t("storesSubtitle", "দেশজুড়ে যেকোনো বইয়ের স্টোর ও শীর্ষস্থানীয় অনলাইন বুকশপগুলো থেকে ঘরে বসেই সংগ্রহ করুন")}
           align="center"
         />
 
@@ -301,7 +303,7 @@ export const AboutAuthor = () => {
                   rel: "noopener noreferrer",
                 }
               : {
-                  to: store.href,
+                  to: localePath(store.href),
                 };
 
             return (
@@ -342,7 +344,7 @@ export const AboutAuthor = () => {
 
                 {/* Footer Action Link */}
                 <div className="mt-5 pt-4 border-t border-stone-200/60  flex items-center justify-between text-xs sm:text-sm font-semibold text-[#E5A93C]">
-                  <span>{isExternal ? "অনলাইনে অর্ডার করুন" : "ক্যাটালগ দেখুন"}</span>
+                  <span>{isExternal ? t("orderOnline", "অনলাইনে অর্ডার করুন") : t("viewCatalog", "ক্যাটালগ দেখুন")}</span>
                   {isExternal ? (
                     <FiExternalLink className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   ) : (

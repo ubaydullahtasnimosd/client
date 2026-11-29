@@ -161,7 +161,7 @@ export const CommentModal = ({
       {/* Backdrop */}
       <button
         type="button"
-        aria-label="মন্তব্যের ডায়ালগ বন্ধ করুন"
+        aria-label={t("closeDialog", "মন্তব্যের ডায়ালগ বন্ধ করুন")}
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={closeModal}
       />
@@ -187,10 +187,10 @@ export const CommentModal = ({
           <div className="flex items-start justify-between gap-4">
             <div>
               <h3 id="comment-dialog-title" className="text-lg md:text-xl font-semibold text-slate-900 ">
-                নতুন মন্তব্য করুন
+                {t("newCommentTitle", "নতুন মন্তব্য করুন")}
               </h3>
               <p id="comment-dialog-description" className="mt-1 text-sm text-slate-500 ">
-                আপনার মতামত লিখে জমা দিন
+                {t("newCommentSubtitle", "আপনার মতামত লিখে জমা দিন")}
               </p>
             </div>
 
@@ -203,8 +203,8 @@ export const CommentModal = ({
               )}
               disabled={isPending}
               type="button"
-              aria-label="মন্তব্যের ডায়ালগ বন্ধ করুন"
-              title="বন্ধ করুন"
+              aria-label={t("closeDialog", "মন্তব্যের ডায়ালগ বন্ধ করুন")}
+              title={t("close", "বন্ধ করুন")}
             >
               ✕
             </button>
@@ -223,7 +223,7 @@ export const CommentModal = ({
                 htmlFor="userName"
                 className="block text-sm font-medium text-slate-700  mb-2"
               >
-                আপনার নাম
+                {t("yourName", "আপনার নাম")}
               </label>
               <input
                 type="text"
@@ -243,7 +243,7 @@ export const CommentModal = ({
                 htmlFor="userMessage"
                 className="block text-sm font-medium text-slate-700  mb-2"
               >
-                মন্তব্য
+                {t("yourComment", "মন্তব্য")}
               </label>
               <textarea
                 id="userMessage"
@@ -259,11 +259,11 @@ export const CommentModal = ({
 
             <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
               <button type="button" onClick={closeModal} className={ghostBtn} disabled={isPending}>
-                বাতিল
+                {t("cancel", "বাতিল")}
               </button>
 
               <button type="submit" className={primaryBtn} disabled={isPending}>
-                {isPending ? "জমা হচ্ছে..." : "জমা দিন"}
+                {isPending ? t("submitting", "জমা হচ্ছে...") : t("submit", "জমা দিন")}
               </button>
             </div>
           </form>

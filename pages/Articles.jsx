@@ -242,18 +242,18 @@ export const Articles = () => {
           {/* Results Counter */}
           <div className="mt-3 flex items-center justify-between text-xs text-stone-500  pt-3 border-t border-stone-100 ">
             <span>
-              মোট <strong className="font-semibold text-stone-800 ">{filteredArticles.length}</strong> টি প্রবন্ধ
+              {tc("totalLabel", "মোট")} <strong className="font-semibold text-stone-800 ">{filteredArticles.length}</strong> {t("unit", "টি প্রবন্ধ")}
               {filteredArticles.length >= 10 && (
                 <span className="text-[#E5A93C] font-medium ml-1.5">
-                  (পৃষ্ঠা {currentPage} / {Math.ceil(filteredArticles.length / PAGE_SIZE)})
+                  ({tc("pageLabel", "পৃষ্ঠা")} {currentPage} / {Math.ceil(filteredArticles.length / PAGE_SIZE)})
                 </span>
               )}
-              {data?.length && filteredArticles.length !== data.length ? ` • সর্বমোট ${data.length} টির মধ্যে` : ""}
+              {data?.length && filteredArticles.length !== data.length ? ` • ${tc("ofTotalPrefix", "সর্বমোট")} ${data.length}` : ""}
             </span>
 
             {searchQuery && (
               <span className="text-[#E5A93C] truncate max-w-[200px] sm:max-w-xs">
-                অনুসন্ধান: "{searchQuery}"
+                {tc("searchQueryLabel", "অনুসন্ধান:")} "{searchQuery}"
               </span>
             )}
           </div>
@@ -263,7 +263,7 @@ export const Articles = () => {
         {selectedCategory || !filteredArticles.length ? (
           <div className="mt-8  border border-stone-200/80 bg-white p-10 text-center shadow-xs  ">
             <p className="text-base text-stone-600 ">
-              {searchQuery ? `"${searchQuery}" দিয়ে কোনো প্রবন্ধ খুঁজে পাওয়া যায়নি।` : "এখনও কোনো প্রবন্ধ প্রকাশ করা হয়নি।"}
+              {searchQuery ? `${t("noMatch", "কোনো প্রবন্ধ খুঁজে পাওয়া যায়নি।")} ("${searchQuery}")` : t("empty", "এখনও কোনো প্রবন্ধ প্রকাশ করা হয়নি।")}
             </p>
             {isFiltering && (
               <button
@@ -272,7 +272,7 @@ export const Articles = () => {
                 className="mt-4 inline-flex items-center gap-1.5  bg-[#E5A93C] px-5 py-2.5 text-xs sm:text-sm font-semibold text-stone-950 shadow-xs hover:bg-[#d6982b] transition cursor-pointer"
               >
                 <FiRotateCcw className="h-3.5 w-3.5" />
-                <span>সকল ফিল্টার রিসেট করুন</span>
+                <span>{tc("resetAllFilters", "সকল ফিল্টার রিসেট করুন")}</span>
               </button>
             )}
           </div>

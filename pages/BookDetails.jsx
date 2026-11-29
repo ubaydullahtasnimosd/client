@@ -39,6 +39,7 @@ const SectionShell = ({ children, className = "", id }) => (
 
 export const BookDetails = () => {
   const { t, localePath } = useTranslation("books");
+  const { t: tc } = useTranslation("common");
   const { id } = useParams();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -159,7 +160,7 @@ export const BookDetails = () => {
                       loading="lazy"
                     />
                     <Link
-                      to="/about"
+                      to={localePath("/about")}
                       className="font-semibold text-slate-800 hover:text-[#E5A93C]   transition-colors"
                     >
                       {book?.author || "উবায়দুল্লাহ তাসনিম"}
@@ -167,12 +168,12 @@ export const BookDetails = () => {
                   </div>
 
                   <span className="text-stone-300 ">•</span>
-                  <span>{Time(book?.bookCreatedAt) || "প্রকাশনার তারিখ"}</span>
+                  <span>{Time(book?.bookCreatedAt)}</span>
 
                   <span className="text-stone-300 ">•</span>
                   <span className="inline-flex items-center gap-1 font-medium text-stone-700 ">
                     <FiMessageSquare className="h-3.5 w-3.5 text-[#E5A93C]" />
-                    <span>{commentCount} মন্তব্য</span>
+                    <span>{commentCount} {tc("commentSingular", "মন্তব্য")}</span>
                   </span>
                 </div>
 
@@ -181,7 +182,7 @@ export const BookDetails = () => {
                   {book?.bookPublication && (
                     <p className="text-sm sm:text-base text-stone-700 ">
                       <strong className="font-semibold text-stone-900 ">
-                        প্রকাশনা :
+                        {t("publisher", "প্রকাশনা :")}
                       </strong>{" "}
                       {book.bookPublication}
                     </p>
@@ -191,7 +192,7 @@ export const BookDetails = () => {
                     <div className=" border border-[#E5A93C]/30 bg-[#fdfbf7]   p-4 sm:p-5 shadow-xs">
                       <p className="text-sm sm:text-base text-stone-800  leading-relaxed">
                         <strong className="font-semibold text-stone-900 ">
-                          বইটি অনলাইন থেকে সংগ্রহ করতে :
+                          {t("orderOnlineLabel", "বইটি অনলাইন থেকে সংগ্রহ করতে :")}
                         </strong>{" "}
                         <a
                           target="_blank"
@@ -215,17 +216,17 @@ export const BookDetails = () => {
                     className="inline-flex items-center justify-center gap-2  bg-[#E5A93C] px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-stone-950 shadow-md transition-all duration-200 hover:bg-[#d6982b] hover:shadow-lg cursor-pointer"
                   >
                     <FiMessageSquare className="h-4 w-4" />
-                    <span>মন্তব্য করুন</span>
+                    <span>{tc("writeComment", "মন্তব্য করুন")}</span>
                   </button>
 
                   <SocialMedia title={book?.bookTitle} url={shareUrl} />
 
                   <Link
-                    to="/books"
+                    to={localePath("/books")}
                     className="inline-flex items-center justify-center gap-2  border border-stone-300 bg-white px-5 py-2.5 sm:py-3 text-sm font-medium text-stone-800 shadow-xs transition hover:border-[#E5A93C] hover:text-[#E5A93C]   "
                   >
                     <FiArrowLeft className="h-4 w-4" />
-                    <span>সকল বইসমূহ</span>
+                    <span>{t("allBooksBtn", "সকল বইসমূহ")}</span>
                   </Link>
                 </div>
               </div>
@@ -237,7 +238,7 @@ export const BookDetails = () => {
             {/* Description Section */}
             <section className="mt-8">
               <h2 className="text-lg sm:text-xl font-bold text-slate-900  font-['Noto_Serif_Bengali',_serif]">
-                বই সম্পর্কে
+                {t("aboutBook", "বই সম্পর্কে")}
               </h2>
 
               <div className="mt-4 text-slate-700  text-base sm:text-lg whitespace-pre-line leading-relaxed sm:leading-9 text-justify font-['Noto_Serif_Bengali',_serif]">
@@ -245,16 +246,16 @@ export const BookDetails = () => {
 
                 {book?.bookPurchaseLink && (
                   <div className="mt-6  border border-stone-200/80 bg-stone-50 p-4   text-sm sm:text-base text-stone-700 ">
-                    বইটি PDF আকারে দেখতে{" "}
+                    {t("pdfPrefix", "বইটি PDF আকারে দেখতে")}{" "}
                     <a
                       href={book.bookPurchaseLink}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold text-[#E5A93C] hover:underline"
                     >
-                      এই লিংকে
+                      {t("pdfLinkText", "এই লিংকে")}
                     </a>{" "}
-                    ক্লিক করুন এবং <b>`একটু পড়ে দেখুন`</b> বাটনে ক্লিক করুন।
+                    {t("pdfSuffix", "ক্লিক করুন এবং `একটু পড়ে দেখুন` বাটনে ক্লিক করুন।")}
                   </div>
                 )}
               </div>
@@ -265,7 +266,7 @@ export const BookDetails = () => {
           <div className="mt-10 sm:mt-14">
             <div className=" border border-stone-200/80 bg-white p-6 sm:p-8 md:p-10 shadow-xs  ">
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900  font-['Noto_Serif_Bengali',_serif] flex items-center gap-2">
-                <span>মন্তব্যসমূহ</span>
+                <span>{tc("commentsTitle", "মন্তব্যসমূহ")}</span>
                 <span className="text-sm font-normal text-[#E5A93C]">
                   ({commentCount})
                 </span>

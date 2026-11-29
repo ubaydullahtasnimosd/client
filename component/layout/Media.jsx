@@ -1,3 +1,5 @@
+import { useTranslation } from "../../locales/i18n";
+
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 
 const socialLinks = [
@@ -33,21 +35,23 @@ const socialLinks = [
   },
 ];
 
-export const Media = ({ className = "bg-white " }) => (
-  <section className={cx("py-16 sm:py-20 lg:py-24", className)}>
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
-      <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-        <span className="inline-block text-xs sm:text-sm font-semibold tracking-widest text-[#E5A93C] uppercase mb-2">
-          কানেক্ট থাকুন
-        </span>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900  font-['Noto_Serif_Bengali',_serif]">
-          সোশ্যাল মিডিয়ায় ফলো করুন
-        </h2>
-        <div className="mx-auto mt-4 h-0.5 w-16 bg-[#E5A93C]" />
-        <p className="mt-3.5 text-sm sm:text-base text-slate-600 ">
-          লেখক ও গবেষকের সাথে যুক্ত থাকতে এবং নিয়মিত নতুন আপডেট পেতে সোশ্যাল মিডিয়া প্রোফাইলগুলো অনুসরণ করুন
-        </p>
-      </div>
+export const Media = ({ className = "bg-white " }) => {
+  const { t } = useTranslation("common");
+  return (
+    <section className={cx("py-16 sm:py-20 lg:py-24", className)}>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span className="inline-block text-xs sm:text-sm font-semibold tracking-widest text-[#E5A93C] uppercase mb-2">
+            {t("mediaBadge", "কানেক্ট থাকুন")}
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900  font-['Noto_Serif_Bengali',_serif]">
+            {t("mediaTitle", "সোশ্যাল মিডিয়ায় ফলো করুন")}
+          </h2>
+          <div className="mx-auto mt-4 h-0.5 w-16 bg-[#E5A93C]" />
+          <p className="mt-3.5 text-sm sm:text-base text-slate-600 ">
+            {t("mediaSubtitle", "লেখক ও গবেষকের সাথে যুক্ত থাকতে এবং নিয়মিত নতুন আপডেট পেতে সোশ্যাল মিডিয়া প্রোফাইলগুলো অনুসরণ করুন")}
+          </p>
+        </div>
 
       <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
         {socialLinks.map((item) => (
@@ -72,4 +76,5 @@ export const Media = ({ className = "bg-white " }) => (
       </div>
     </div>
   </section>
-);
+  );
+};

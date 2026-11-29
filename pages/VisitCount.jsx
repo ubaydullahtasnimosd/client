@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { toast } from "react-hot-toast";
 import { VisitCountSkeleton } from "../component/layout/Loading";
 import { baseUrl } from "../constants/env.constants";
+import { useTranslation } from "../locales/i18n";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 
@@ -26,6 +27,7 @@ const incrementVisitorCount = async () => {
 };
 
 const VisitCount = () => {
+  const { t } = useTranslation("common");
   const queryClient = useQueryClient();
 
   const { data, isLoading, isError, error } = useQuery({
@@ -133,10 +135,10 @@ const VisitCount = () => {
 
             <div>
               <p className="text-sm font-semibold text-slate-600 ">
-                মোট ব্যাবহারকারী
+                {t("totalUsers", "মোট ব্যাবহারকারী")}
               </p>
               <p className="mt-1 text-sm text-slate-500 ">
-                ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ
+                {t("thanksForVisiting", "ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ")}
               </p>
             </div>
           </div>

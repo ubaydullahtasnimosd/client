@@ -311,18 +311,18 @@ export const BookIntroduction = () => {
           {/* Results Counter */}
           <div className="mt-3 flex items-center justify-between text-xs text-stone-500  pt-3 border-t border-stone-100 ">
             <span>
-              মোট <strong className="font-semibold text-stone-800 ">{filteredBooks.length}</strong> টি বই
+              {tc("totalLabel", "মোট")} <strong className="font-semibold text-stone-800 ">{filteredBooks.length}</strong> {t("unit", "টি বই")}
               {filteredBooks.length >= 10 && (
                 <span className="text-[#E5A93C] font-medium ml-1.5">
-                  (পৃষ্ঠা {currentPage} / {Math.ceil(filteredBooks.length / PAGE_SIZE)})
+                  ({tc("pageLabel", "পৃষ্ঠা")} {currentPage} / {Math.ceil(filteredBooks.length / PAGE_SIZE)})
                 </span>
               )}
-              {books?.length && filteredBooks.length !== books.length ? ` • সর্বমোট ${books.length} টির মধ্যে` : ""}
+              {books?.length && filteredBooks.length !== books.length ? ` • ${tc("ofTotalPrefix", "সর্বমোট")} ${books.length}` : ""}
             </span>
 
             {searchQuery && (
               <span className="text-[#E5A93C] truncate max-w-[200px] sm:max-w-xs">
-                অনুসন্ধান: "{searchQuery}"
+                {tc("searchQueryLabel", "অনুসন্ধান:")} "{searchQuery}"
               </span>
             )}
           </div>
@@ -332,7 +332,7 @@ export const BookIntroduction = () => {
         {!filteredBooks.length ? (
           <div className="mt-8  border border-stone-200/80 bg-white p-10 text-center shadow-xs  ">
             <p className="text-base text-stone-600 ">
-              {searchQuery ? `"${searchQuery}" দিয়ে কোনো বই খুঁজে পাওয়া যায়নি।` : "এখনও কোনো বইয়ের পরিচিতি প্রকাশ করা হয়নি।"}
+              {searchQuery ? `${t("noMatch", "কোনো বই খুঁজে পাওয়া যায়নি।")} ("${searchQuery}")` : t("empty", "এখনও কোনো বইয়ের পরিচিতি প্রকাশ করা হয়নি।")}
             </p>
             {isFiltering && (
               <button
@@ -341,7 +341,7 @@ export const BookIntroduction = () => {
                 className="mt-4 inline-flex items-center gap-1.5  bg-[#E5A93C] px-5 py-2.5 text-xs sm:text-sm font-semibold text-stone-950 shadow-xs hover:bg-[#d6982b] transition cursor-pointer"
               >
                 <FiRotateCcw className="h-3.5 w-3.5" />
-                <span>সকল ফিল্টার রিসেট করুন</span>
+                <span>{tc("resetAllFilters", "সকল ফিল্টার রিসেট করুন")}</span>
               </button>
             )}
           </div>

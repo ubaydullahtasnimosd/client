@@ -28,6 +28,7 @@ const SectionShell = ({ children, className = "", id }) => (
 
 export const MiscellaneousContentDetails = ({ category }) => {
   const { t, localePath } = useTranslation("miscellaneous");
+  const { t: tc } = useTranslation("common");
   const config = miscellaneousContentConfigs[category] || {
     slug: category,
     title: "বিবিধ রচনা",
@@ -152,7 +153,7 @@ export const MiscellaneousContentDetails = ({ category }) => {
                       loading="lazy"
                     />
                     <Link
-                      to="/about"
+                      to={localePath("/about")}
                       className="font-semibold text-slate-800 hover:text-[#E5A93C]   transition-colors"
                     >
                       {item?.contentAuthor || "উবায়দুল্লাহ তাসনিম"}
@@ -168,7 +169,7 @@ export const MiscellaneousContentDetails = ({ category }) => {
                   <span className="text-stone-300 ">•</span>
                   <span className="inline-flex items-center gap-1 font-medium text-stone-700 ">
                     <FiMessageSquare className="h-3.5 w-3.5 text-[#E5A93C]" />
-                    <span>{commentCount} মন্তব্য</span>
+                    <span>{commentCount} {tc("commentSingular", "মন্তব্য")}</span>
                   </span>
                 </div>
 
@@ -180,17 +181,17 @@ export const MiscellaneousContentDetails = ({ category }) => {
                     className="inline-flex items-center justify-center gap-2  bg-[#E5A93C] px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-stone-950 shadow-md transition-all duration-200 hover:bg-[#d6982b] hover:shadow-lg cursor-pointer"
                   >
                     <FiMessageSquare className="h-4 w-4" />
-                    <span>মন্তব্য করুন</span>
+                    <span>{tc("writeComment", "মন্তব্য করুন")}</span>
                   </button>
 
                   <SocialMedia title={item?.contentName || config.title} />
 
                   <Link
-                    to={`/miscellaneous/${config.slug}`}
+                    to={localePath(`/miscellaneous/${config.slug}`)}
                     className="inline-flex items-center justify-center gap-2  border border-stone-300 bg-white px-5 py-2.5 sm:py-3 text-sm font-medium text-stone-800 shadow-xs transition hover:border-[#E5A93C] hover:text-[#E5A93C]   "
                   >
                     <FiArrowLeft className="h-4 w-4" />
-                    <span>সকল লেখাসমূহ</span>
+                    <span>{tc("allItems", "সকল লেখাসমূহ")}</span>
                   </Link>
                 </div>
               </div>
@@ -209,7 +210,7 @@ export const MiscellaneousContentDetails = ({ category }) => {
           <div className="mt-10 sm:mt-14">
             <div className=" border border-stone-200/80 bg-white p-6 sm:p-8 md:p-10 shadow-xs  ">
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900  font-['Noto_Serif_Bengali',_serif] flex items-center gap-2">
-                <span>মন্তব্যসমূহ</span>
+                <span>{tc("commentsTitle", "মন্তব্যসমূহ")}</span>
                 <span className="text-sm font-normal text-[#E5A93C]">
                   ({commentCount})
                 </span>

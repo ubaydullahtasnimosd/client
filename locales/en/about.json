@@ -9,5 +9,47 @@
   "bioBadge": "Life & Journey",
   "bioSubtitle": "Writer • Translator • Teacher",
   "roles": ["Writer", "Translator", "Teacher"],
+  "quote": "Wishes to speak of dreams and possibilities, light and goodness, through the strokes of his pen—illuminating the depths of human hearts with a torch of words.",
+  "quoteAuthor": "— Ubaydullah Tasnim",
+  "booksBtn": "Books & Publications",
+  "articlesBtn": "Read Articles",
+  "storesBadge": "Get Books",
+  "storesTitle": "Where to Find Ubaydullah Tasnim's Books?",
+  "storesSubtitle": "Order from anywhere in the country from bookstores and leading online bookshops",
+  "orderOnline": "Order Online",
+  "viewCatalog": "View Catalog",
+  "stores": {
+    "rokomari": {
+      "name": "Rokomari.com",
+      "badge": "Top Online Shop",
+      "description": "Order easily from Rokomari with nationwide cash on delivery."
+    },
+    "wafilife": {
+      "name": "Wafi Life",
+      "badge": "Islamic Books",
+      "description": "A trusted online bookstore for Islamic and thoughtful books."
+    },
+    "kitabghor": {
+      "name": "Kitabghor",
+      "badge": "Online Bookstore",
+      "description": "Collect books with fast delivery from Kitabghor."
+    },
+    "boibazar": {
+      "name": "Boibazar",
+      "badge": "Vast Collection",
+      "description": "Order from anywhere in the country through Boibazar."
+    },
+    "niyamah": {
+      "name": "Niyamah Shop",
+      "badge": "Islamic Lifestyle",
+      "description": "Easily collect the author's books from Niyamah Shop."
+    },
+    "catalog": {
+      "name": "Official Book Catalog",
+      "domain": "Book list on this website",
+      "badge": "Full List",
+      "description": "Read descriptions, tables of contents, and detailed reviews of all published books."
+    }
+  },
   "emptyBio": "Author biography will be updated soon."
 }

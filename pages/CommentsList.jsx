@@ -56,7 +56,7 @@ export const CommentsList = ({ content_type, object_id }) => {
       }
     },
     onSuccess: () => {
-      toast.success("উত্তর সফলভাবে জমা হয়েছে");
+      toast.success(t("commentSubmitSuccess", "উত্তর সফলভাবে জমা হয়েছে"));
       setReplyData({ userName: "", userMessage: "", parent_comment: null });
       queryClient.invalidateQueries({
         queryKey: ["comments", content_type, object_id],
@@ -75,7 +75,7 @@ export const CommentsList = ({ content_type, object_id }) => {
   const handleReplySubmit = (e, parentId) => {
     e.preventDefault();
     if (!replyData.userName.trim() || !replyData.userMessage.trim()) {
-      toast.error("নাম ও উত্তর দুটিই লিখুন");
+      toast.error(t("commentValidation", "নাম ও উত্তর দুটিই লিখুন"));
       return;
     }
     createReply({ ...replyData, parent_comment: parentId });
@@ -166,7 +166,7 @@ export const CommentsList = ({ content_type, object_id }) => {
               type="button"
               disabled={isPending}
             >
-              উত্তর দিন
+              {t("reply", "উত্তর দিন")}
             </button>
           </div>
 
@@ -186,8 +186,8 @@ export const CommentsList = ({ content_type, object_id }) => {
                   name="userName"
                   value={replyData.userName}
                   onChange={handleReplyInputChange}
-                  placeholder="Your name"
-                  aria-label="আপনার নাম"
+                  placeholder={t("yourName", "আপনার নাম")}
+                  aria-label={t("yourName", "আপনার নাম")}
                   className={inputBase}
                   required
                   disabled={isPending}
@@ -198,8 +198,8 @@ export const CommentsList = ({ content_type, object_id }) => {
                   name="userMessage"
                   value={replyData.userMessage}
                   onChange={handleReplyInputChange}
-                  placeholder="আপনার উত্তর"
-                  aria-label="আপনার উত্তর"
+                  placeholder={t("yourReply", "আপনার উত্তর")}
+                  aria-label={t("yourReply", "আপনার উত্তর")}
                   rows="3"
                   className={inputBase}
                   required
@@ -208,10 +208,10 @@ export const CommentsList = ({ content_type, object_id }) => {
 
                 <div className="flex flex-wrap gap-2">
                   <button type="submit" className={primaryBtn} disabled={isPending}>
-                    {isPending ? "জমা হচ্ছে..." : "উত্তর জমা দিন"}
+                    {isPending ? t("submitting", "জমা হচ্ছে...") : t("submitReply", "উত্তর জমা দিন")}
                   </button>
                   <button type="button" onClick={cancelReply} className={ghostBtn} disabled={isPending}>
-                    বাতিল
+                    {t("cancel", "বাতিল")}
                   </button>
                 </div>
               </div>
