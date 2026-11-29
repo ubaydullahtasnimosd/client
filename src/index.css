@@ -36,6 +36,15 @@ body {
   animation: skeleton-shimmer 1.5s infinite ease-in-out;
 }
 
+@keyframes slideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

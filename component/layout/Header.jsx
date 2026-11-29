@@ -2,7 +2,7 @@ import axios from "axios";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AiOutlineSearch } from "react-icons/ai";
 import { FiCheck, FiShare2 } from "react-icons/fi";
-import { HiChevronDown, HiMenuAlt3, HiX } from "react-icons/hi";
+import { HiChevronDown } from "react-icons/hi";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { baseUrl } from "../../constants/env.constants";
 const logoImg = "/logo.webp";
@@ -55,7 +55,6 @@ const navItems = [
 ];
 
 export const Header = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
 
@@ -111,7 +110,6 @@ export const Header = () => {
   const navigate = useNavigate();
 
   const searchWrapRef = useRef(null);
-  const mobileDrawerRef = useRef(null);
   const desktopNavRef = useRef(null);
   const dropdownTimeoutRef = useRef({});
 
@@ -135,23 +133,13 @@ export const Header = () => {
   }, []);
 
   useEffect(() => {
-    setMenuOpen(false);
     setOpenDropdown(null);
   }, [location.pathname, location.search]);
-
-  // lock body scroll for mobile drawer
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "auto";
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [menuOpen]);
 
   // Close on ESC
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") {
-        setMenuOpen(false);
         setShowSearch(false);
         setOpenDropdown(null);
         setSearchResults([]);
@@ -165,19 +153,14 @@ export const Header = () => {
   // Close floating menus when clicking outside
   useEffect(() => {
     const onDown = (e) => {
-      // We have multiple search wraps now (desktop, mobile), but this ref might only point to the last one.
-      // A better approach is to close search results on escape, or when clicking outside.
-      // For now, keep the existing logic.
       if (searchWrapRef.current && !searchWrapRef.current.contains(e.target)) {
         setSearchResults([]);
         setNoResults(false);
       }
 
       const isOutsideDesktopNav = desktopNavRef.current && !desktopNavRef.current.contains(e.target);
-      const isOutsideMobileDrawer = mobileDrawerRef.current && !mobileDrawerRef.current.contains(e.target);
 
-      // If clicked outside BOTH desktop nav and mobile drawer, close the dropdown
-      if (isOutsideDesktopNav && isOutsideMobileDrawer) {
+      if (isOutsideDesktopNav) {
         setOpenDropdown(null);
       }
     };
@@ -187,16 +170,6 @@ export const Header = () => {
 
   const toggleSearch = () => {
     setShowSearch((prev) => !prev);
-    setMenuOpen(false);
-    setOpenDropdown(null);
-    setSearchQuery("");
-    setSearchResults([]);
-    setNoResults(false);
-  };
-
-  const toggleMenu = () => {
-    setMenuOpen((prev) => !prev);
-    setShowSearch(false);
     setOpenDropdown(null);
     setSearchQuery("");
     setSearchResults([]);
@@ -481,21 +454,6 @@ export const Header = () => {
             >
               <AiOutlineSearch className="h-5 w-5" />
             </button>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={toggleMenu}
-              className={cx(
-                "lg:hidden inline-flex h-11 w-11 items-center justify-center  transition shadow-md",
-                "bg-[#121624] text-white hover:bg-black active:scale-95",
-                "  "
-              )}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
-              aria-label={menuOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
-            >
-              {menuOpen ? <HiX className="h-5 w-5" /> : <HiMenuAlt3 className="h-5 w-5" />}
-            </button>
           </div>
         </div>
 
@@ -570,242 +528,6 @@ export const Header = () => {
           </div>
         )}
       </div>
-
-      {/* Mobile drawer — inline JSX to avoid remount on state change */}
-      {menuOpen && (
-        <>
-          {/* Backdrop */}
-          <button
-            aria-label="মেনু বন্ধ করুন"
-            onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm lg:hidden"
-          />
-
-          {/* Drawer */}
-          <aside
-            id="mobile-navigation"
-            ref={mobileDrawerRef}
-            className={cx(
-              "fixed left-0 top-0 z-50 h-full w-[78%] max-w-xs lg:hidden",
-              "border-r border-slate-200 bg-white shadow-2xl",
-              " "
-            )}
-          >
-            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-4 ">
-              <div className="flex items-center gap-3">
-                <img
-                  src={logoImg}
-                  className="h-12 w-12  object-cover ring-1 ring-slate-900/10 "
-                  alt="উবায়দুল্লাহ তাসনিম"
-                  loading="lazy"
-                />
-                <div className="text-sm font-semibold text-slate-900 ">
-                  মেনু
-                </div>
-              </div>
-
-              <button
-                onClick={() => setMenuOpen(false)}
-                className={cx(
-                  "inline-flex h-9 w-9 items-center justify-center  transition",
-                  "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
-                  "  "
-                )}
-                aria-label="মেনু বন্ধ করুন"
-              >
-                <HiX className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="overflow-y-auto px-4 py-4" style={{ maxHeight: 'calc(100vh - 72px)' }}>
-              <div className="mb-4">
-                <div ref={searchWrapRef} className="relative w-full max-w-md">
-                  <form onSubmit={handleSearch} className="relative" role="search" aria-label="বই অনুসন্ধান">
-                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                      <AiOutlineSearch className="h-4 w-4 text-slate-400 " />
-                    </div>
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      name="book-search"
-                      autoComplete="off"
-                      className={cx(
-                        "h-11 w-full  border pl-10 pr-10 text-sm shadow-sm transition",
-                        "border-slate-200 bg-white text-slate-900 placeholder:text-slate-400",
-                        "focus:outline-none focus:ring-2 focus:ring-[#CCA764]/30 focus:border-[#CCA764]/50",
-                        "   "
-                      )}
-                      placeholder="বইয়ের নাম সার্চ করুন"
-                      aria-label="বইয়ের নাম দিয়ে অনুসন্ধান করুন"
-                    />
-                    {isSearching && (
-                      <div
-                        className="absolute bottom-0 left-0 right-0 h-0.5 skeleton-shimmer"
-                        role="status"
-                        aria-label="অনুসন্ধান করা হচ্ছে"
-                      />
-                    )}
-                  </form>
-                  {(isSearching || searchResults.length > 0 || noResults) && (
-                    <div className={cx(
-                      "absolute z-50 mt-2 w-full overflow-hidden  border shadow-lg",
-                      "border-slate-200 bg-white  "
-                    )}>
-                      {isSearching && searchResults.length === 0 ? (
-                        <div className="p-3 space-y-2.5" role="status" aria-label="অনুসন্ধানের ফলাফল লোড হচ্ছে">
-                          <div className="h-4 w-3/4 skeleton-shimmer" />
-                          <div className="h-4 w-1/2 skeleton-shimmer" />
-                        </div>
-                      ) : searchResults.length > 0 ? (
-                        <ul className="max-h-72 overflow-auto py-1">
-                          {searchResults.map((book) => (
-                            <li key={book.id}>
-                              <button
-                                type="button"
-                                className={cx(
-                                  "w-full px-4 py-3 text-left transition",
-                                  "hover:bg-slate-50 "
-                                )}
-                                onClick={() => handleBookSelect(book.sku)}
-                              >
-                                <span className="block text-sm font-semibold text-slate-900 ">{book.bookTitle}</span>
-                                <span className="mt-0.5 block text-xs text-slate-500 ">{book.author}</span>
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <div className="px-4 py-3 text-sm text-slate-600 ">কোনো বই পাওয়া যায়নি</div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Mobile Drawer Share & Copy Link Option - Mobile ONLY */}
-              <div className="mb-3">
-                <button
-                  type="button"
-                  onClick={handleShareOrCopy}
-                  className="w-full flex items-center justify-between  px-4 py-3 text-sm font-semibold bg-[#fcf8f0] text-stone-900 border border-[#E5A93C]/40 transition active:scale-[0.98]   "
-                >
-                  <span className="flex items-center gap-2.5">
-                    {copied ? (
-                      <FiCheck className="h-4 w-4 text-emerald-600 " />
-                    ) : (
-                      <FiShare2 className="h-4 w-4 text-[#E5A93C]" />
-                    )}
-                    <span>
-                      {copied ? "ওয়েবসাইট লিংক কপি হয়েছে!" : "ওয়েবসাইট লিংক শেয়ার / কপি"}
-                    </span>
-                  </span>
-                  <span className="text-xs bg-[#E5A93C] text-stone-950 px-2.5 py-1  font-bold shadow-xs">
-                    {copied ? "কপিকৃত" : "কপি"}
-                  </span>
-                </button>
-              </div>
-
-              <nav className="space-y-1">
-                {navItems.map((item) => {
-                  const itemKey = item.key || item.path;
-                  const hasChildren = Boolean(item.children?.length);
-                  const isOpen = openDropdown === itemKey;
-                  const isActive = isItemActive(item);
-
-                  if (hasChildren) {
-                    return (
-                      <div key={itemKey} className="overflow-hidden">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setOpenDropdown((current) =>
-                              current === itemKey ? null : itemKey
-                            )
-                          }
-                          className={cx(
-                            "flex w-full items-center justify-between  px-4 py-3 text-sm font-medium transition duration-200",
-                            "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
-                            "  ",
-                            isActive &&
-                              "bg-[#fcf8f0] text-stone-950 font-semibold ring-1 ring-[#E5A93C]/40   "
-                          )}
-                          aria-expanded={isOpen}
-                          aria-haspopup="true"
-                        >
-                          <span>{item.label}</span>
-                          <HiChevronDown
-                            className={cx(
-                              "h-4 w-4 transition-transform duration-300 ease-in-out",
-                              isOpen && "rotate-180 text-[#E5A93C]"
-                            )}
-                          />
-                        </button>
-
-                        {/* Mobile Smooth Accordion using CSS Grid Transition */}
-                        <div
-                          className={cx(
-                            "grid transition-all duration-300 ease-in-out overflow-hidden",
-                            isOpen
-                              ? "grid-rows-[1fr] opacity-100 mt-1"
-                              : "grid-rows-[0fr] opacity-0 mt-0"
-                          )}
-                        >
-                          <div className="overflow-hidden">
-                            <div className="space-y-1  bg-stone-50/80 p-2  border border-stone-200/50 ">
-                              {item.children.map((child) => (
-                                <NavLink
-                                  key={child.path}
-                                  to={child.path}
-                                  onClick={() => {
-                                    setMenuOpen(false);
-                                    setOpenDropdown(null);
-                                  }}
-                                  className={({ isActive }) =>
-                                    cx(
-                                      "flex items-center  px-4 py-2.5 text-sm font-medium transition-all duration-150",
-                                      "text-slate-600 hover:bg-white hover:text-slate-900 hover:translate-x-1",
-                                      "  ",
-                                      isActive &&
-                                        "bg-white text-[#d6982b] font-semibold shadow-xs  "
-                                    )
-                                  }
-                                >
-                                  {child.label}
-                                </NavLink>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  }
-
-                  return (
-                    <NavLink
-                      key={item.path}
-                      to={item.path}
-                      onClick={() => setMenuOpen(false)}
-                      className={({ isActive }) =>
-                        cx(
-                          "flex items-center justify-between  px-4 py-3 text-sm font-medium transition",
-                          "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
-                          "  ",
-                          isActive &&
-                            "bg-[#fcf8f0] text-stone-950 font-semibold ring-1 ring-[#E5A93C]/40   "
-                        )
-                      }
-                    >
-                      <span>{item.label}</span>
-                      <span className={cx("text-sm transition-colors", isActive ? "text-[#E5A93C] font-bold" : "text-slate-300 ")}>›</span>
-                    </NavLink>
-                  );
-                })}
-              </nav>
-            </div>
-          </aside>
-        </>
-      )}
 
       {/* Floating notification for mobile link copy */}
       {copied && (
