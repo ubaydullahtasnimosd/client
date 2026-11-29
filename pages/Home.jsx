@@ -97,7 +97,7 @@ const HeroSection = () => (
     <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
       <div className="max-w-3xl text-left">
         {/* Roles Subheading - White per user request */}
-        <p className="text-xs sm:text-sm font-semibold tracking-[0.22em] sm:tracking-[0.28em] text-white uppercase font-['Noto_Serif_Bengali',_serif] flex flex-wrap items-center gap-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+        <p className="text-base sm:text-xl md:text-2xl font-semibold tracking-[0.14em] sm:tracking-[0.18em] text-white uppercase font-['Noto_Serif_Bengali',_serif] flex flex-wrap items-center gap-2.5 sm:gap-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
           <span>লেখক</span>
           <span className="text-white/80">•</span>
           <span>অনুবাদক</span>
