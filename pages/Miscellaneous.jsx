@@ -8,6 +8,7 @@ import { ErrorMessage } from "../component/layout/ErrorMessage";
 import { VideoGridSkeleton } from "../component/layout/Loading";
 import { Pagination } from "../component/layout/Pagination";
 import { baseUrl } from "../constants/env.constants";
+import { useTranslation } from "../locales/i18n";
 import Time from "../utils/banglaDateFormatter";
 import Title from "../utils/pageTitle";
 
@@ -55,6 +56,7 @@ const SectionHeader = ({ badge, title, subtitle, align = "center" }) => (
 );
 
 export const Miscellaneous = () => {
+  const { t } = useTranslation("miscellaneous");
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategory = searchParams.get("category");
   const pageParam = parseInt(searchParams.get("page") || "1", 10);
@@ -110,14 +112,14 @@ export const Miscellaneous = () => {
 
   return (
     <main className="min-h-screen bg-[#f5f5f5]  text-slate-900  overflow-x-hidden">
-      <Title title="ভিডিও গ্যালারি — উবায়দুল্লাহ তাসনিম" />
+      <Title title={t("video.pageTitle", "ভিডিও গ্যালারি — উবায়দুল্লাহ তাসনিম")} />
 
       {/* SECTION: VIDEO GALLERY WITH UNIFIED SECTION SHELL & HEADER */}
       <SectionShell id="videos" className="bg-[#f5f5f5] ">
         <SectionHeader
-          badge="ভিডিও গ্যালারি"
-          title="জীবন ও জগৎ — ভিডিওসমূহ"
-          subtitle="বিভিন্ন বিষয়ের নির্বাচিত ও শিক্ষণীয় ভিডিও লেকচারগুলো এখানে পাবেন।"
+          badge={t("video.badge", "ভিডিও গ্যালারি")}
+          title={t("video.title", "জীবন ও জগৎ — ভিডিওসমূহ")}
+          subtitle={t("video.subtitle", "বিভিন্ন বিষয়ের নির্বাচিত ও শিক্ষণীয় ভিডিও লেকচারগুলো এখানে পাবেন।")}
           align="center"
         />
 

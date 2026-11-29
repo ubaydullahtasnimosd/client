@@ -1,0 +1,37 @@
+{
+  "video": {
+    "pageTitle": "Video Gallery — Ubaydullah Tasnim",
+    "badge": "Video Gallery",
+    "title": "Life & World — Videos",
+    "subtitle": "Selected educational video lectures and talks on various topics.",
+    "empty": "No videos have been published yet."
+  },
+  "badge": "Life & Thought",
+  "categories": {
+    "culture": {
+      "title": "Culture & Heritage",
+      "description": "Thoughtful writings on culture, civilization, literature, and societal heritage.",
+      "emptyMessage": "No writings on culture and heritage have been published yet."
+    },
+    "travel": {
+      "title": "Travel",
+      "description": "Travelogues, experiences, and reflections from journeys near and far.",
+      "emptyMessage": "No travel writings have been published yet."
+    },
+    "history": {
+      "title": "History",
+      "description": "Lessons from history, forgotten chapters, and historical reflections.",
+      "emptyMessage": "No historical writings have been published yet."
+    },
+    "politics": {
+      "title": "Politics",
+      "description": "Analytical essays on contemporary politics, society, and governance.",
+      "emptyMessage": "No political writings have been published yet."
+    },
+    "worldview": {
+      "title": "Worldview",
+      "description": "Reflections on global affairs, ideas, and contemporary thought.",
+      "emptyMessage": "No worldview writings have been published yet."
+    }
+  }
+}

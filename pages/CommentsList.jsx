@@ -4,11 +4,13 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { CommentsSkeleton } from "../component/layout/Loading";
 import { baseUrl } from "../constants/env.constants";
+import { useTranslation } from "../locales/i18n";
 import Time from "../utils/banglaDateFormatter";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 
 export const CommentsList = ({ content_type, object_id }) => {
+  const { t } = useTranslation("common");
   const [replyData, setReplyData] = useState({
     userName: "",
     userMessage: "",
@@ -239,7 +241,7 @@ export const CommentsList = ({ content_type, object_id }) => {
         className="py-8 text-center text-slate-500 "
         role="alert"
       >
-        মন্তব্যগুলো লোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।
+        {t("commentsLoadError", "মন্তব্যগুলো লোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।")}
       </p>
     );
   }
@@ -250,7 +252,7 @@ export const CommentsList = ({ content_type, object_id }) => {
         className="py-8 text-center text-slate-500 "
         role="status"
       >
-        এখনও কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনি করতে পারেন।
+        {t("noComments", "এখনও কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনি করতে পারেন।")}
       </p>
     );
   }

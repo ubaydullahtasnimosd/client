@@ -18,38 +18,43 @@ import {
 } from "react-icons/fi";
 import { HiOutlineAcademicCap } from "react-icons/hi";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { stripLocalePrefix, useTranslation } from "../../locales/i18n";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 
-const PRIMARY_TABS = [
-  { path: "/", label: "হোম", icon: FiHome, exact: true },
-  { path: "/books", label: "বইসমূহ", icon: FiBookOpen },
-  { path: "/articles", label: "প্রবন্ধ", icon: FiFileText },
-  { path: "/about", label: "পরিচয়", icon: FiUser },
+const getPrimaryTabs = (t) => [
+  { path: "/", label: t("home", "হোম"), icon: FiHome, exact: true },
+  { path: "/books", label: t("booksShort", "বইসমূহ"), icon: FiBookOpen },
+  { path: "/articles", label: t("articlesShort", "প্রবন্ধ"), icon: FiFileText },
+  { path: "/about", label: t("about", "পরিচয়"), icon: FiUser },
 ];
 
-const ALL_SECTIONS = [
-  { path: "/", label: "হোম", icon: FiHome },
-  { path: "/about", label: "লেখক পরিচিতি", icon: FiUser },
-  { path: "/books", label: "বই পরিচিতি", icon: FiBookOpen },
-  { path: "/articles", label: "প্রবন্ধ-নিবন্ধ", icon: FiFileText },
-  { path: "/islam/quran-life-lessons", label: "কুরআন থেকে পাঠ", icon: FiBook },
-  { path: "/islam/hadith-life-lessons", label: "হাদিস থেকে পাঠ", icon: HiOutlineAcademicCap },
-  { path: "/islam/life-lessons", label: "জীবন থেকে শিক্ষা", icon: FiSun },
-  { path: "/miscellaneous/video", label: "ভিডিও গ্যালারি", icon: FiFilm },
-  { path: "/miscellaneous/culture", label: "কালচার, সংস্কৃতি", icon: FiCompass },
-  { path: "/miscellaneous/travel", label: "ভ্রমণ", icon: FiMapPin },
-  { path: "/miscellaneous/history", label: "ইতিহাস", icon: FiStar },
-  { path: "/miscellaneous/politics", label: "রাজনীতি", icon: FiGlobe },
-  { path: "/miscellaneous/worldview", label: "বিশ্ব-দর্শন", icon: FiGlobe },
-  { path: "/UserReview", label: "পাঠক রিভিউ", icon: FiMessageSquare },
-  { path: "/readers-love", label: "পাঠকের ভালোবাসা", icon: FiHeart },
+const getAllSections = (t) => [
+  { path: "/", label: t("home", "হোম"), icon: FiHome },
+  { path: "/about", label: t("about", "লেখক পরিচিতি"), icon: FiUser },
+  { path: "/books", label: t("books", "বই পরিচিতি"), icon: FiBookOpen },
+  { path: "/articles", label: t("articles", "প্রবন্ধ-নিবন্ধ"), icon: FiFileText },
+  { path: "/islam/quran-life-lessons", label: t("quranLessons", "কুরআন থেকে পাঠ"), icon: FiBook },
+  { path: "/islam/hadith-life-lessons", label: t("hadithLessons", "হাদিস থেকে পাঠ"), icon: HiOutlineAcademicCap },
+  { path: "/islam/life-lessons", label: t("lifeLessons", "জীবন থেকে শিক্ষা"), icon: FiSun },
+  { path: "/miscellaneous/video", label: t("video", "ভিডিও গ্যালারি"), icon: FiFilm },
+  { path: "/miscellaneous/culture", label: t("culture", "কালচার, সংস্কৃতি"), icon: FiCompass },
+  { path: "/miscellaneous/travel", label: t("travel", "ভ্রমণ"), icon: FiMapPin },
+  { path: "/miscellaneous/history", label: t("history", "ইতিহাস"), icon: FiStar },
+  { path: "/miscellaneous/politics", label: t("politics", "রাজনীতি"), icon: FiGlobe },
+  { path: "/miscellaneous/worldview", label: t("worldview", "বিশ্ব-দর্শন"), icon: FiGlobe },
+  { path: "/UserReview", label: t("reviews", "পাঠক রিভিউ"), icon: FiMessageSquare },
+  { path: "/readers-love", label: t("readersLove", "পাঠকের ভালোবাসা"), icon: FiHeart },
 ];
 
 export const MobileBottomNav = () => {
+  const { t, localePath } = useTranslation("navbar");
+  const primaryTabs = getPrimaryTabs(t);
+  const allSections = getAllSections(t);
   const [sheetOpen, setSheetOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const cleanPathname = stripLocalePrefix(location.pathname);
 
   // Close sheet on route change
   useEffect(() => {
@@ -78,30 +83,30 @@ export const MobileBottomNav = () => {
 
   const isMoreActive =
     sheetOpen ||
-    location.pathname.startsWith("/islam") ||
-    location.pathname.startsWith("/miscellaneous") ||
-    location.pathname === "/UserReview" ||
-    location.pathname === "/readers-love";
+    cleanPathname.startsWith("/islam") ||
+    cleanPathname.startsWith("/miscellaneous") ||
+    cleanPathname === "/UserReview" ||
+    cleanPathname === "/readers-love";
 
   const handleNavigate = (path) => {
     setSheetOpen(false);
-    navigate(path);
+    navigate(localePath(path));
   };
 
   return (
     <>
       {/* Fixed Bottom Navigation Bar (Mobile & Tablet only) */}
       <nav
-        aria-label="মোবাইল বটম নেভিগেশন"
+        aria-label={t("mobileNavAria", "মোবাইল বটম নেভিগেশন")}
         className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-stone-200/90 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-5 h-16 max-w-lg mx-auto px-1">
-          {PRIMARY_TABS.map((item) => {
+          {primaryTabs.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
                 key={item.path}
-                to={item.path}
+                to={localePath(item.path)}
                 end={item.exact}
                 className={({ isActive }) =>
                   cx(
@@ -150,7 +155,7 @@ export const MobileBottomNav = () => {
             >
               <FiGrid className="h-[18px] w-[18px]" />
             </span>
-            <span className="truncate max-w-full px-1">আরও</span>
+            <span className="truncate max-w-full px-1">{t("more", "আরও")}</span>
           </button>
         </div>
       </nav>
@@ -161,7 +166,7 @@ export const MobileBottomNav = () => {
           id="mobile-more-sheet"
           role="dialog"
           aria-modal="true"
-          aria-label="সকল সেকশন ও বিভাগ"
+          aria-label={t("allSectionsTitle", "সকল সেকশন ও বিভাগ")}
           className="fixed inset-0 z-50 lg:hidden flex items-end justify-center"
         >
           {/* Backdrop */}
@@ -181,16 +186,16 @@ export const MobileBottomNav = () => {
             <div className="px-5 pt-2 pb-4 flex items-start justify-between gap-3 border-b border-stone-100 shrink-0">
               <div>
                 <h2 className="text-lg font-bold text-slate-900 font-['Noto_Serif_Bengali',_serif]">
-                  সকল সেকশন ও বিভাগ
+                  {t("allSectionsTitle", "সকল সেকশন ও বিভাগ")}
                 </h2>
                 <p className="text-xs text-stone-500 mt-0.5">
-                  প্রয়োজনীয় পেজ দ্রুত ভিজিট করুন
+                  {t("allSectionsSubtitle", "প্রয়োজনীয় পেজ দ্রুত ভিজিট করুন")}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSheetOpen(false)}
-                aria-label="মেনু বন্ধ করুন"
+                aria-label={t("closeMenu", "মেনু বন্ধ করুন")}
                 className="h-9 w-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
               >
                 <FiX className="h-4 w-4" />
@@ -200,13 +205,13 @@ export const MobileBottomNav = () => {
             {/* 3-Column Grid */}
             <div className="p-4 sm:p-5 overflow-y-auto pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
               <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-                {ALL_SECTIONS.map((section) => {
+                {allSections.map((section) => {
                   const Icon = section.icon;
                   const active =
                     section.path === "/"
-                      ? location.pathname === "/"
-                      : location.pathname === section.path ||
-                        location.pathname.startsWith(`${section.path}/`);
+                      ? cleanPathname === "/"
+                      : cleanPathname === section.path ||
+                        cleanPathname.startsWith(`${section.path}/`);
 
                   return (
                     <button

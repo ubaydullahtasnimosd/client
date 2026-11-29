@@ -7,6 +7,7 @@ import { ErrorMessage } from "../component/layout/ErrorMessage";
 import { DetailPageSkeleton } from "../component/layout/Loading";
 import { SocialMedia } from "../components/layout/SocialMedia";
 import { baseUrl } from "../constants/env.constants";
+import { useTranslation } from "../locales/i18n";
 import { CommentModal } from "../pages/CommentModal";
 import { CommentsList } from "../pages/CommentsList";
 import Time from "../utils/banglaDateFormatter";
@@ -25,6 +26,7 @@ const SectionShell = ({ children, className = "", id }) => (
 );
 
 export const QuranLifeLessonsDetails = () => {
+  const { t, localePath } = useTranslation("islam");
   const { id } = useParams();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -86,11 +88,11 @@ export const QuranLifeLessonsDetails = () => {
             aria-label="পেজের অবস্থান"
           >
             <Link
-              to="/islam/quran-life-lessons"
+              to={localePath("/islam/quran-life-lessons")}
               className="inline-flex items-center gap-1.5 font-medium text-stone-700 hover:text-[#E5A93C]   transition-colors"
             >
               <FiArrowLeft className="h-4 w-4" />
-              <span>কুরআন থেকে জীবনের পাঠ</span>
+              <span>{t("quran.breadcrumb", "কুরআন থেকে জীবনের পাঠ")}</span>
             </Link>
             <span className="text-stone-300 ">/</span>
             <span className="truncate max-w-[240px] sm:max-w-md font-semibold text-stone-900 ">

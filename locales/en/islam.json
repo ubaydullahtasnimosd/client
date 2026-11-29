@@ -1,0 +1,26 @@
+{
+  "quran": {
+    "pageTitle": "Lessons from the Quran — Ubaydullah Tasnim",
+    "badge": "Quranic Reflections",
+    "title": "Life Lessons from the Quran",
+    "subtitle": "Reflective lessons, guidance, and spiritual insights drawn from the verses of the Holy Quran.",
+    "empty": "No lessons from the Quran have been published yet.",
+    "breadcrumb": "Lessons from the Quran"
+  },
+  "hadith": {
+    "pageTitle": "Lessons from Hadith — Ubaydullah Tasnim",
+    "badge": "Prophetic Wisdom",
+    "title": "Life Lessons from Hadith",
+    "subtitle": "Practical wisdom, moral guidance, and life lessons from the traditions of the Prophet (PBUH).",
+    "empty": "No lessons from Hadith have been published yet.",
+    "breadcrumb": "Lessons from Hadith"
+  },
+  "life": {
+    "pageTitle": "Lessons from Life — Ubaydullah Tasnim",
+    "badge": "Life Reflections",
+    "title": "Lessons Learned from Life",
+    "subtitle": "Valuable lessons and guidance drawn from real-life events, reflections, and experiences.",
+    "empty": "No life lessons have been published yet.",
+    "breadcrumb": "Lessons from Life"
+  }
+}

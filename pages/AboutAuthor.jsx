@@ -6,6 +6,7 @@ import { ErrorMessage } from "../component/layout/ErrorMessage";
 import { BiographySkeleton } from "../component/layout/Loading";
 import { Media } from "../component/layout/Media";
 import { baseUrl } from "../constants/env.constants";
+import { useTranslation } from "../locales/i18n";
 import Title from "../utils/pageTitle";
 
 const authorBannerLight = "/author.webp";
@@ -102,6 +103,7 @@ const bookStores = [
 ];
 
 export const AboutAuthor = () => {
+  const { t } = useTranslation("about");
   const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["aboutAuthor"],
     queryFn: async () => {
@@ -129,9 +131,9 @@ export const AboutAuthor = () => {
         className="bg-white  pt-10 sm:pt-14 lg:pt-18"
       >
         <SectionHeader
-          badge="পরিচিতি"
-          title="লেখক পরিচিতি"
-          subtitle="লেখক, অনুবাদক ও শিক্ষক — জ্ঞান, সত্য ও কল্যাণের আলো ছড়িয়ে দেওয়ার নিরন্তর সাধনা"
+          badge={t("badge", "পরিচিতি")}
+          title={t("title", "লেখক পরিচিতি")}
+          subtitle={t("subtitle", "লেখক, অনুবাদক ও শিক্ষক — জ্ঞান, সত্য ও কল্যাণের আলো ছড়িয়ে দেওয়ার নিরন্তর সাধনা")}
           align="center"
         />
 
@@ -139,7 +141,7 @@ export const AboutAuthor = () => {
         <div className="relative w-full overflow-hidden border border-[#E5A93C]/30 shadow-md bg-[#0c0e14]">
           <img
             src={authorBannerLight}
-            alt="লেখক সম্পর্কে"
+            alt={t("title", "লেখক সম্পর্কে")}
             className="w-full h-auto block object-cover min-h-[90px] sm:min-h-[120px] aspect-[1024/180] sm:aspect-[1024/140]"
             loading="eager"
           />
@@ -152,21 +154,21 @@ export const AboutAuthor = () => {
             className="inline-flex items-center gap-2  border border-stone-200/90 bg-[#f5f5f5] px-4 py-1.5 text-xs sm:text-sm font-medium text-stone-700 shadow-xs transition hover:border-[#E5A93C] hover:text-[#E5A93C]   "
           >
             <span className="h-1.5 w-1.5  bg-[#E5A93C]" />
-            জীবন ও কর্মপ্রয়াস
+            {t("anchorBio", "জীবন ও কর্মপ্রয়াস")}
           </a>
           <a
             href="#purchase-sources"
             className="inline-flex items-center gap-2  border border-stone-200/90 bg-[#f5f5f5] px-4 py-1.5 text-xs sm:text-sm font-medium text-stone-700 shadow-xs transition hover:border-[#E5A93C] hover:text-[#E5A93C]   "
           >
             <span className="h-1.5 w-1.5  bg-[#E5A93C]" />
-            বই সংগ্রহের স্থানসমূহ
+            {t("anchorSources", "বই সংগ্রহের স্থানসমূহ")}
           </a>
           <a
             href="#social-connect"
             className="inline-flex items-center gap-2  border border-stone-200/90 bg-[#f5f5f5] px-4 py-1.5 text-xs sm:text-sm font-medium text-stone-700 shadow-xs transition hover:border-[#E5A93C] hover:text-[#E5A93C]   "
           >
             <span className="h-1.5 w-1.5  bg-[#E5A93C]" />
-            সোশ্যাল মিডিয়া
+            {t("anchorSocial", "সোশ্যাল মিডিয়া")}
           </a>
         </div>
       </SectionShell>
@@ -185,9 +187,9 @@ export const AboutAuthor = () => {
         ) : (
           <div>
             <SectionHeader
-              badge="জীবন ও সাধনা"
+              badge={t("bioBadge", "জীবন ও সাধনা")}
               title={authorName}
-              subtitle="লেখক • অনুবাদক • শিক্ষক"
+              subtitle={t("bioSubtitle", "লেখক • অনুবাদক • শিক্ষক")}
               align="left"
             />
 

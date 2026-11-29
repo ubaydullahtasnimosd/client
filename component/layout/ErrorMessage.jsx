@@ -1,17 +1,22 @@
 import { ExclamationTriangleIcon } from "@heroicons/react/24/solid";
+import { useTranslation } from "../../locales/i18n";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 
 export const ErrorMessage = ({
-  title = "তথ্য লোড করা যায়নি",
-  message = "সার্ভার থেকে ডেটা রিট্রিভ করতে সাময়িক সমস্যা হয়েছে।",
+  title,
+  message,
   onRetry,
   className = "",
 }) => {
+  const { t } = useTranslation("common");
+  const resolvedTitle = title || t("errorTitle", "তথ্য লোড করা যায়নি");
+  const defaultMsg = t("errorMessage", "সার্ভার থেকে ডেটা রিট্রিভ করতে সাময়িক সমস্যা হয়েছে।");
+  const rawMessage = message || defaultMsg;
   const technicalMessages = /network error|request failed|failed to fetch|timeout/i;
-  const displayMessage = technicalMessages.test(message)
-    ? "সাময়িক সমস্যার কারণে তথ্য দেখানো যাচ্ছে না। অনুগ্রহ করে আবার চেষ্টা করুন।"
-    : message;
+  const displayMessage = technicalMessages.test(rawMessage)
+    ? t("errorFallback", "সাময়িক সমস্যার কারণে তথ্য দেখানো যাচ্ছে না। অনুগ্রহ করে আবার চেষ্টা করুন।")
+    : rawMessage;
 
   return (
     <div
@@ -27,7 +32,7 @@ export const ErrorMessage = ({
       </div>
 
       <h3 className="text-base font-semibold tracking-tight text-rose-800 ">
-        {title}
+        {resolvedTitle}
       </h3>
 
       <p className="mt-2 text-sm leading-6 text-slate-600 ">
@@ -40,7 +45,7 @@ export const ErrorMessage = ({
           type="button"
           className="mt-5 inline-flex items-center justify-center  bg-rose-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-rose-700 active:scale-95 focus:outline-none focus:ring-2 focus:ring-rose-500/40  "
         >
-          আবার চেষ্টা করুন
+          {t("retry", "আবার চেষ্টা করুন")}
         </button>
       ) : (
         <button
@@ -48,7 +53,7 @@ export const ErrorMessage = ({
           type="button"
           className="mt-5 inline-flex items-center justify-center  bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-slate-800 active:scale-95 focus:outline-none focus:ring-2 focus:ring-slate-500/40   "
         >
-          পৃষ্ঠাটি রিফ্রেশ করুন
+          {t("refreshPage", "পৃষ্ঠাটি রিফ্রেশ করুন")}
         </button>
       )}
     </div>

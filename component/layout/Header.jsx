@@ -5,56 +5,61 @@ import { FiCheck, FiShare2 } from "react-icons/fi";
 import { HiChevronDown } from "react-icons/hi";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { baseUrl } from "../../constants/env.constants";
+import { stripLocalePrefix, useTranslation } from "../../locales/i18n";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 const logoImg = "/logo.webp";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 
-const navItems = [
-  { path: "/", label: "হোম" },
-  { path: "/about", label: "পরিচয়" },
-  { path: "/articles", label: "প্রবন্ধ-নিবন্ধ" },
+const getNavItems = (t) => [
+  { path: "/", label: t("home", "হোম") },
+  { path: "/about", label: t("about", "পরিচয়") },
+  { path: "/articles", label: t("articles", "প্রবন্ধ-নিবন্ধ") },
   {
     key: "islam",
-    label: "ইসলাম",
+    label: t("islam", "ইসলাম"),
     children: [
       {
         path: "/islam/quran-life-lessons",
-        label: "কুরআন থেকে জীবনের পাঠ",
+        label: t("quranLessons", "কুরআন থেকে জীবনের পাঠ"),
       },
       {
         path: "/islam/hadith-life-lessons",
-        label: "হাদিস থেকে জীবনের পাঠ",
+        label: t("hadithLessons", "হাদিস থেকে জীবনের পাঠ"),
       },
       {
         path: "/islam/life-lessons",
-        label: "জীবন থেকে নেওয়া শিক্ষা",
+        label: t("lifeLessons", "জীবন থেকে নেওয়া শিক্ষা"),
       },
     ],
   },
   {
     key: "miscellaneous",
-    label: "জীবন ও জগৎ",
+    label: t("miscellaneous", "জীবন ও জগৎ"),
     children: [
-      { path: "/miscellaneous/video", label: "ভিডিও" },
-      { path: "/miscellaneous/culture", label: "কালচার, সংস্কৃতি" },
-      { path: "/miscellaneous/travel", label: "ভ্রমণ" },
-      { path: "/miscellaneous/history", label: "ইতিহাস" },
-      { path: "/miscellaneous/politics", label: "রাজনীতি" },
-      { path: "/miscellaneous/worldview", label: "বিশ্ব-দর্শন" },
+      { path: "/miscellaneous/video", label: t("video", "ভিডিও") },
+      { path: "/miscellaneous/culture", label: t("culture", "কালচার, সংস্কৃতি") },
+      { path: "/miscellaneous/travel", label: t("travel", "ভ্রমণ") },
+      { path: "/miscellaneous/history", label: t("history", "ইতিহাস") },
+      { path: "/miscellaneous/politics", label: t("politics", "রাজনীতি") },
+      { path: "/miscellaneous/worldview", label: t("worldview", "বিশ্ব-দর্শন") },
     ],
   },
-  { path: "/books", label: "বই পরিচিতি" },
+  { path: "/books", label: t("books", "বই পরিচিতি") },
   {
     key: "readers",
-    label: "পাঠক রিভিউ",
+    label: t("reviews", "পাঠক রিভিউ"),
     children: [
-      { path: "/UserReview", label: "পাঠক রিভিউ" },
-      { path: "/readers-love", label: "পাঠকের ভালোবাসা" },
+      { path: "/UserReview", label: t("reviews", "পাঠক রিভিউ") },
+      { path: "/readers-love", label: t("readersLove", "পাঠকের ভালোবাসা") },
     ],
   },
 ];
 
 export const Header = () => {
+  const { t, localePath } = useTranslation("navbar");
+  const { t: tc } = useTranslation("common");
+  const navItems = getNavItems(t);
   const [showSearch, setShowSearch] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
 
@@ -205,7 +210,7 @@ export const Header = () => {
   };
 
   const handleBookSelect = (bookId) => {
-    navigate(`/books/${bookId}`);
+    navigate(localePath(`/books/${bookId}`));
     setSearchQuery("");
     setSearchResults([]);
     setShowSearch(false);
@@ -214,7 +219,7 @@ export const Header = () => {
 
   const navLinkClass = ({ isActive }) =>
     cx(
-      "relative inline-flex items-center px-1 py-2 text-sm font-medium transition",
+      "relative inline-flex items-center whitespace-nowrap px-1 py-2 text-sm font-medium transition",
       "text-slate-700 hover:text-slate-900",
       " ",
       isActive &&
@@ -227,7 +232,7 @@ export const Header = () => {
 
   const dropdownButtonClass = (isActive) =>
     cx(
-      "relative inline-flex items-center gap-1 px-1 py-2 text-sm font-medium transition",
+      "relative inline-flex items-center gap-1 whitespace-nowrap px-1 py-2 text-sm font-medium transition",
       "text-slate-700 hover:text-slate-900",
       " ",
       isActive &&
@@ -239,9 +244,10 @@ export const Header = () => {
     );
 
   const isItemActive = useCallback((item) => {
+    const cleanPath = stripLocalePrefix(location.pathname);
     const matchesPath = (path) =>
-      location.pathname === path ||
-      (path !== "/" && location.pathname.startsWith(`${path}/`));
+      cleanPath === path ||
+      (path !== "/" && cleanPath.startsWith(`${path}/`));
 
     if (item.path && matchesPath(item.path)) return true;
     return item.children?.some((child) => matchesPath(child.path)) ?? false;
@@ -258,23 +264,20 @@ export const Header = () => {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 sm:h-24 items-center justify-between">
-          {/* Left: Prominent Logo & Brand */}
-          <NavLink to="/" className="flex items-center gap-3">
+          {/* Left: Prominent Logo */}
+          <NavLink to={localePath("/")} className="flex items-center shrink-0" aria-label={tc("brandName", "উবায়দুল্লাহ তাসনিম")}>
             <span className="flex h-13 w-13 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden  bg-[#0f1117] border border-stone-200/80 shadow-xs ">
               <img
                 src={logoImg}
-                alt="উবায়দুল্লাহ তাসনিম"
+                alt={tc("brandName", "উবায়দুল্লাহ তাসনিম")}
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
             </span>
-            <span className="block text-base sm:text-xl font-bold tracking-tight text-slate-900  font-['Noto_Serif_Bengali',_serif]">
-              উবায়দুল্লাহ তাসনিম
-            </span>
           </NavLink>
 
           {/* Center nav */}
-          <nav ref={desktopNavRef} className="hidden lg:flex items-center gap-8">
+          <nav ref={desktopNavRef} className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navItems.map((item) => {
               const itemKey = item.key || item.path;
               const hasChildren = Boolean(item.children?.length);
@@ -324,7 +327,7 @@ export const Header = () => {
                       {item.children.map((child) => (
                         <NavLink
                           key={child.path}
-                          to={child.path}
+                          to={localePath(child.path)}
                           onClick={() => setOpenDropdown(null)}
                           className={({ isActive }) =>
                             cx(
@@ -345,7 +348,7 @@ export const Header = () => {
               }
 
               return (
-                <NavLink key={item.path} to={item.path} className={navLinkClass}>
+                <NavLink key={item.path} to={localePath(item.path)} end={item.path === "/"} className={navLinkClass}>
                   {item.label}
                 </NavLink>
               );
@@ -353,9 +356,9 @@ export const Header = () => {
           </nav>
 
           {/* Right */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <div className="hidden lg:block">
-              <div ref={searchWrapRef} className="relative w-full max-w-md">
+              <div ref={searchWrapRef} className="relative w-44 xl:w-56">
                 <form onSubmit={handleSearch} className="relative" role="search" aria-label="বই অনুসন্ধান">
                   <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                     <AiOutlineSearch className="h-4 w-4 text-slate-400 " />
@@ -372,8 +375,8 @@ export const Header = () => {
                       "focus:outline-none focus:ring-2 focus:ring-[#CCA764]/30 focus:border-[#CCA764]/50",
                       "   "
                     )}
-                    placeholder="বইয়ের নাম সার্চ করুন"
-                    aria-label="বইয়ের নাম দিয়ে অনুসন্ধান করুন"
+                    placeholder={tc("searchBooksPlaceholder", "বইয়ের নাম সার্চ করুন")}
+                    aria-label={tc("searchBooksAria", "বইয়ের নাম দিয়ে অনুসন্ধান করুন")}
                   />
                   {isSearching && (
                     <div
@@ -414,13 +417,15 @@ export const Header = () => {
                       </ul>
                     ) : (
                       <div className="px-4 py-3 text-sm text-slate-600 " role="status" aria-live="polite">
-                        কোনো বই পাওয়া যায়নি
+                        {tc("noBooksFound", "কোনো বই পাওয়া যায়নি")}
                       </div>
                     )}
                   </div>
                 )}
               </div>
             </div>
+
+            <LanguageSwitcher />
 
             {/* Mobile Share / Copy Link Button - Mobile ONLY (lg:hidden) */}
             <button
@@ -478,8 +483,8 @@ export const Header = () => {
                     "focus:outline-none focus:ring-2 focus:ring-[#CCA764]/30 focus:border-[#CCA764]/50",
                     "   "
                   )}
-                  placeholder="বইয়ের নাম সার্চ করুন"
-                  aria-label="বইয়ের নাম দিয়ে অনুসন্ধান করুন"
+                  placeholder={tc("searchBooksPlaceholder", "বইয়ের নাম সার্চ করুন")}
+                  aria-label={tc("searchBooksAria", "বইয়ের নাম দিয়ে অনুসন্ধান করুন")}
                 />
                 {isSearching && (
                   <div
@@ -519,7 +524,7 @@ export const Header = () => {
                     </ul>
                   ) : (
                     <div className="px-4 py-3 text-sm text-slate-600 " role="status" aria-live="polite">
-                      কোনো বই পাওয়া যায়নি
+                      {tc("noBooksFound", "কোনো বই পাওয়া যায়নি")}
                     </div>
                   )}
                 </div>
@@ -531,9 +536,9 @@ export const Header = () => {
 
       {/* Floating notification for mobile link copy */}
       {copied && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] lg:hidden flex items-center gap-2 px-4 py-2.5  bg-slate-900/95 text-white text-xs sm:text-sm font-medium shadow-2xl backdrop-blur border border-slate-700/60 animate-bounce">
+        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] lg:hidden flex items-center gap-2 px-4 py-2.5  bg-slate-900/95 text-white text-xs sm:text-sm font-medium shadow-2xl backdrop-blur border border-slate-700/60 animate-bounce">
           <FiCheck className="h-4 w-4 text-emerald-400" />
-          <span>ওয়েবসাইট লিংক কপি হয়েছে!</span>
+          <span>{tc("linkCopied", "ওয়েবসাইট লিংক কপি হয়েছে!")}</span>
         </div>
       )}
     </header>

@@ -8,6 +8,7 @@ import { ErrorMessage } from "../component/layout/ErrorMessage";
 import { CardGridSkeleton } from "../component/layout/Loading";
 import { Pagination } from "../component/layout/Pagination";
 import { baseUrl } from "../constants/env.constants";
+import { useTranslation } from "../locales/i18n";
 import Time from "../utils/banglaDateFormatter";
 import Title from "../utils/pageTitle";
 
@@ -56,6 +57,8 @@ const SectionHeader = ({ badge, title, subtitle, align = "center" }) => (
 );
 
 export const QuranLifeLessons = () => {
+  const { t, localePath } = useTranslation("islam");
+  const { t: tc } = useTranslation("common");
   const [searchParams, setSearchParams] = useSearchParams();
   const pageParam = parseInt(searchParams.get("page") || "1", 10);
   const currentPage = !isNaN(pageParam) && pageParam >= 1 ? pageParam : 1;
@@ -97,20 +100,20 @@ export const QuranLifeLessons = () => {
 
   return (
     <main className="min-h-screen bg-[#f5f5f5]  text-slate-900  overflow-x-hidden">
-      <Title title="কুরআন থেকে জীবনের পাঠ — উবায়দুল্লাহ তাসনিম" />
+      <Title title={t("quran.pageTitle", "কুরআন থেকে জীবনের পাঠ — উবায়দুল্লাহ তাসনিম")} />
 
       {/* SECTION: QURAN LIFE LESSONS WITH UNIFIED SECTION SHELL & HEADER */}
       <SectionShell id="quran-lessons" className="bg-[#f5f5f5] ">
         <SectionHeader
-          badge="ইসলামিক জীবনপাঠ"
-          title="কুরআন থেকে জীবনের পাঠ"
-          subtitle="পবিত্র কুরআনের আলোকোজ্জ্বল নির্দেশনা ও আয়াত থেকে আমাদের দৈনন্দিন জীবনের শিক্ষা ও আত্মশুদ্ধি।"
+          badge={t("quran.badge", "ইসলামিক জীবনপাঠ")}
+          title={t("quran.title", "কুরআন থেকে জীবনের পাঠ")}
+          subtitle={t("quran.subtitle", "পবিত্র কুরআনের আলোকোজ্জ্বল নির্দেশনা ও আয়াত থেকে আমাদের দৈনন্দিন জীবনের শিক্ষা ও আত্মশুদ্ধি।")}
           align="center"
         />
 
         {!data?.length ? (
           <div className=" border border-stone-200/80 bg-white p-10 text-center shadow-xs  ">
-            <EmptyState message="এখনও কুরআন থেকে কোনো জীবনপাঠ প্রকাশ করা হয়নি।" />
+            <EmptyState message={t("quran.empty", "এখনও কুরআন থেকে কোনো জীবনপাঠ প্রকাশ করা হয়নি।")} />
           </div>
         ) : (
           <>
@@ -126,7 +129,7 @@ export const QuranLifeLessons = () => {
                 >
                   {/* Card Image */}
                   <Link
-                    to={`/islam/quran-life-lessons/${lesson.id}`}
+                    to={localePath(`/islam/quran-life-lessons/${lesson.id}`)}
                     className="relative block w-full aspect-[16/10] overflow-hidden bg-stone-100  border-b border-stone-200/60 "
                     aria-label={`${lesson.quranLessonName} পড়ুন`}
                   >
@@ -144,7 +147,7 @@ export const QuranLifeLessons = () => {
                   {/* Card Content */}
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <Link
-                      to={`/islam/quran-life-lessons/${lesson.id}`}
+                      to={localePath(`/islam/quran-life-lessons/${lesson.id}`)}
                       className="text-lg sm:text-xl font-bold tracking-tight text-slate-900  font-['Noto_Serif_Bengali',_serif] line-clamp-2 leading-snug group-hover:text-[#E5A93C] transition-colors"
                     >
                       {lesson.quranLessonName}
@@ -170,10 +173,10 @@ export const QuranLifeLessons = () => {
                     {/* CTA Button */}
                     <div className="mt-auto pt-6">
                       <Link
-                        to={`/islam/quran-life-lessons/${lesson.id}`}
+                        to={localePath(`/islam/quran-life-lessons/${lesson.id}`)}
                         className="inline-flex w-full items-center justify-center gap-2  bg-[#E5A93C] px-5 py-2.5 text-sm font-semibold text-stone-950 shadow-xs transition-all duration-200 hover:bg-[#d6982b] hover:shadow-md cursor-pointer"
                       >
-                        <span>পুরোটা পড়ুন</span>
+                        <span>{tc("readMore", "পুরোটা পড়ুন")}</span>
                         <FiArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                       </Link>
                     </div>

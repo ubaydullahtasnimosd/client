@@ -8,6 +8,7 @@ import { ErrorMessage } from "../component/layout/ErrorMessage";
 import { ReviewsGridSkeleton } from "../component/layout/Loading";
 import { Pagination } from "../component/layout/Pagination";
 import { baseUrl } from "../constants/env.constants";
+import { useTranslation } from "../locales/i18n";
 import Time from "../utils/banglaDateFormatter";
 import Title from "../utils/pageTitle";
 
@@ -62,6 +63,7 @@ const SectionHeader = ({ badge, title, subtitle, align = "center" }) => (
 );
 
 export const UserReview = () => {
+  const { t } = useTranslation("reviews");
   const [searchParams, setSearchParams] = useSearchParams();
   const pageParam = parseInt(searchParams.get("page") || "1", 10);
   const currentPage = !isNaN(pageParam) && pageParam >= 1 ? pageParam : 1;
@@ -95,14 +97,14 @@ export const UserReview = () => {
 
   return (
     <main className="min-h-screen bg-[#f5f5f5]  text-slate-900  overflow-x-hidden">
-      <Title title="পাঠক রিভিউ ও প্রতিক্রিয়া — উবায়দুল্লাহ তাসনিম" />
+      <Title title={t("reviewsPageTitle", "পাঠক রিভিউ ও প্রতিক্রিয়া — উবায়দুল্লাহ তাসনিম")} />
 
       {/* SECTION: USER REVIEWS WITH UNIFIED SECTION SHELL & HEADER */}
       <SectionShell id="reviews" className="bg-[#f5f5f5] ">
         <SectionHeader
-          badge="পাঠক মতামত"
-          title="পাঠক রিভিউ ও প্রতিক্রিয়া"
-          subtitle="উবায়দুল্লাহ তাসনিম এর বই ও লেখা নিয়ে প্রিয় পাঠকদের আন্তরিক প্রতিক্রিয়া, গঠনমূলক পর্যালোচনা ও অনুভূতি।"
+          badge={t("reviewsBadge", "পাঠক মতামত")}
+          title={t("reviewsTitle", "পাঠক রিভিউ ও প্রতিক্রিয়া")}
+          subtitle={t("reviewsSubtitle", "উবায়দুল্লাহ তাসনিম এর বই ও লেখা নিয়ে প্রিয় পাঠকদের আন্তরিক প্রতিক্রিয়া, গঠনমূলক পর্যালোচনা ও অনুভূতি।")}
           align="center"
         />
 

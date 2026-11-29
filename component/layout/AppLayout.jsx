@@ -4,10 +4,16 @@ import { useLocation, useNavigationType } from "react-router-dom";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { MobileBottomNav } from "./MobileBottomNav";
+import { useLanguage } from "../../locales/i18n";
 
 export const AppLayout = () => {
   const location = useLocation();
   const navigationType = useNavigationType();
+  const { lang } = useLanguage();
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   useEffect(() => {
     if (navigationType !== "POP") {

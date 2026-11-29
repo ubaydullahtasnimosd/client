@@ -8,6 +8,7 @@ import { ErrorMessage } from "../component/layout/ErrorMessage";
 import { CardGridSkeleton } from "../component/layout/Loading";
 import { Pagination } from "../component/layout/Pagination";
 import { baseUrl } from "../constants/env.constants";
+import { useTranslation } from "../locales/i18n";
 import Time from "../utils/banglaDateFormatter";
 import Title from "../utils/pageTitle";
 
@@ -62,6 +63,7 @@ const SectionHeader = ({ badge, title, subtitle, align = "center" }) => (
 );
 
 export const ReadersLove = () => {
+  const { t } = useTranslation("reviews");
   const [searchParams, setSearchParams] = useSearchParams();
   const pageParam = parseInt(searchParams.get("page") || "1", 10);
   const currentPage = !isNaN(pageParam) && pageParam >= 1 ? pageParam : 1;
@@ -95,14 +97,14 @@ export const ReadersLove = () => {
 
   return (
     <main className="min-h-screen bg-[#f5f5f5]  text-slate-900  overflow-x-hidden">
-      <Title title="পাঠকের ভালোবাসা — উবায়দুল্লাহ তাসনিম" />
+      <Title title={t("lovePageTitle", "পাঠকের ভালোবাসা — উবায়দুল্লাহ তাসনিম")} />
 
       {/* SECTION: READERS LOVE WITH UNIFIED SECTION SHELL & HEADER */}
       <SectionShell id="readers-love" className="bg-[#f5f5f5] ">
         <SectionHeader
-          badge="ভালোবাসার মুহূর্ত"
-          title="পাঠকের ভালোবাসা"
-          subtitle="উবায়দুল্লাহ তাসনিম এর বই ও প্রকাশনা নিয়ে প্রিয় পাঠকদের ভালোবাসাপূর্ণ মুহূর্ত ও চিত্রসংগ্রহ।"
+          badge={t("loveBadge", "ভালোবাসার মুহূর্ত")}
+          title={t("loveTitle", "পাঠকের ভালোবাসা")}
+          subtitle={t("loveSubtitle", "উবায়দুল্লাহ তাসনিম এর বই ও প্রকাশনা নিয়ে প্রিয় পাঠকদের ভালোবাসাপূর্ণ মুহূর্ত ও চিত্রসংগ্রহ।")}
           align="center"
         />
 

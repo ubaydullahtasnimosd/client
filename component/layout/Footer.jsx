@@ -7,32 +7,33 @@ import {
     FaYoutube,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { useTranslation } from "../../locales/i18n";
 const logoImg = "/logo.webp";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 
-const islamLinks = [
+const getIslamLinks = (tn) => [
   {
-    label: "কুরআন থেকে জীবনের পাঠ",
+    label: tn("quranLessons", "কুরআন থেকে জীবনের পাঠ"),
     path: "/islam/quran-life-lessons",
   },
   {
-    label: "হাদিস থেকে জীবনের পাঠ",
+    label: tn("hadithLessons", "হাদিস থেকে জীবনের পাঠ"),
     path: "/islam/hadith-life-lessons",
   },
   {
-    label: "জীবন থেকে নেওয়া শিক্ষা",
+    label: tn("lifeLessons", "জীবন থেকে নেওয়া শিক্ষা"),
     path: "/islam/life-lessons",
   },
 ];
 
-const exploreLinks = [
-  { label: "প্রবন্ধ-নিবন্ধ", path: "/articles" },
-  { label: "বই পরিচিতি", path: "/books" },
-  { label: "কালচার ও সংস্কৃতি", path: "/miscellaneous/culture" },
-  { label: "ভ্রমণ", path: "/miscellaneous/travel" },
-  { label: "ইতিহাস", path: "/miscellaneous/history" },
-  { label: "বিশ্ব-দর্শন", path: "/miscellaneous/worldview" },
+const getExploreLinks = (tn) => [
+  { label: tn("articles", "প্রবন্ধ-নিবন্ধ"), path: "/articles" },
+  { label: tn("books", "বই পরিচিতি"), path: "/books" },
+  { label: tn("culture", "কালচার ও সংস্কৃতি"), path: "/miscellaneous/culture" },
+  { label: tn("travel", "ভ্রমণ"), path: "/miscellaneous/travel" },
+  { label: tn("history", "ইতিহাস"), path: "/miscellaneous/history" },
+  { label: tn("worldview", "বিশ্ব-দর্শন"), path: "/miscellaneous/worldview" },
 ];
 
 const socialLinks = [
@@ -75,6 +76,10 @@ const FooterLink = ({ path, children }) => (
 );
 
 export const Footer = () => {
+  const { t, localePath } = useTranslation("footer");
+  const { t: tn } = useTranslation("navbar");
+  const islamLinks = getIslamLinks(tn);
+  const exploreLinks = getExploreLinks(tn);
   const [showScrollButton, setShowScrollButton] = useState(false);
 
   useEffect(() => {
@@ -105,29 +110,31 @@ export const Footer = () => {
           {/* Brand & Socials - Left Aligned to Header Logo */}
           <div className="w-full lg:max-w-sm">
             <Link
-              to="/"
+              to={localePath("/")}
               className="inline-flex items-center gap-3  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C]/40"
-              aria-label="উবায়দুল্লাহ তাসনিম হোম"
+              aria-label={t("homeAria", "উবায়দুল্লাহ তাসনিম হোম")}
             >
               <img
                 src={logoImg}
-                alt="উবায়দুল্লাহ তাসনিম"
+                alt={t("brandName", "উবায়দুল্লাহ তাসনিম")}
                 className="h-14 w-14  object-cover ring-1 ring-slate-900/10 "
                 loading="lazy"
               />
               <span className="text-lg font-bold text-slate-900  font-['Noto_Serif_Bengali',_serif]">
-                উবায়দুল্লাহ তাসনিম
+                {t("brandName", "উবায়দুল্লাহ তাসনিম")}
               </span>
             </Link>
 
             <p className="mt-4 text-sm leading-7 text-slate-600 ">
-              ইসলাম, জীবন, ইতিহাস, সংস্কৃতি ও সমকালীন বিশ্ব নিয়ে চিন্তাশীল লেখা,
-              পাঠ এবং বই পরিচিতির একটি ব্যক্তিগত জ্ঞানভিত্তিক আয়োজন।
+              {t(
+                "tagline",
+                "ইসলাম, জীবন, ইতিহাস, সংস্কৃতি ও সমকালীন বিশ্ব নিয়ে চিন্তাশীল লেখা, পাঠ এবং বই পরিচিতির একটি ব্যক্তিগত জ্ঞানভিত্তিক আয়োজন。"
+              )}
             </p>
 
             <div
               className="mt-6 flex flex-wrap gap-2.5"
-              aria-label="সামাজিক যোগাযোগমাধ্যম"
+              aria-label={t("socialsAria", "সামাজিক যোগাযোগমাধ্যম")}
             >
               {socialLinks.map(({ label, href, icon }) => (
                 <a
@@ -154,12 +161,12 @@ export const Footer = () => {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-12 lg:gap-14 w-full lg:w-auto lg:min-w-[55%]">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 ">
-                ইসলামী জীবনপাঠ
+                {t("islamicLessons", "ইসলামী জীবনপাঠ")}
               </h2>
               <div className="mt-2 h-0.5 w-8 bg-[#E5A93C]" />
               <ul className="mt-4 space-y-2">
                 {islamLinks.map((item) => (
-                  <FooterLink key={item.path} path={item.path}>
+                  <FooterLink key={item.path} path={localePath(item.path)}>
                     {item.label}
                   </FooterLink>
                 ))}
@@ -168,12 +175,12 @@ export const Footer = () => {
 
             <div>
               <h2 className="text-sm font-semibold text-slate-900 ">
-                ঘুরে দেখুন
+                {t("explore", "ঘুরে দেখুন")}
               </h2>
               <div className="mt-2 h-0.5 w-8 bg-[#E5A93C]" />
               <ul className="mt-4 space-y-2">
                 {exploreLinks.slice(0, 3).map((item) => (
-                  <FooterLink key={item.path} path={item.path}>
+                  <FooterLink key={item.path} path={localePath(item.path)}>
                     {item.label}
                   </FooterLink>
                 ))}
@@ -182,12 +189,12 @@ export const Footer = () => {
 
             <div>
               <h2 className="text-sm font-semibold text-slate-900 ">
-                আরও বিষয়
+                {t("moreTopics", "আরও বিষয়")}
               </h2>
               <div className="mt-2 h-0.5 w-8 bg-[#E5A93C]" />
               <ul className="mt-4 space-y-2">
                 {exploreLinks.slice(3).map((item) => (
-                  <FooterLink key={item.path} path={item.path}>
+                  <FooterLink key={item.path} path={localePath(item.path)}>
                     {item.label}
                   </FooterLink>
                 ))}
@@ -200,27 +207,26 @@ export const Footer = () => {
       <div className="border-t border-slate-200 ">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-center sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:text-left lg:px-8">
           <p className="text-xs leading-5 text-slate-500 ">
-            &copy; {new Date().getFullYear()} উবায়দুল্লাহ তাসনিম। সর্বস্বত্ব
-            সংরক্ষিত।
+            &copy; {new Date().getFullYear()} {t("copyright", "উবায়দুল্লাহ তাসনিম। সর্বস্বত্ব সংরক্ষিত।")}
           </p>
           <div className="flex items-center justify-center gap-4 sm:justify-end">
             <Link
-              to="/about"
+              to={localePath("/about")}
               className="text-xs text-slate-500 transition hover:text-[#d6982b]  "
             >
-              পরিচয়
+              {t("about", "পরিচয়")}
             </Link>
             <Link
-              to="/UserReview"
+              to={localePath("/UserReview")}
               className="text-xs text-slate-500 transition hover:text-[#d6982b]  "
             >
-              পাঠক রিভিউ
+              {t("reviews", "পাঠক রিভিউ")}
             </Link>
             <Link
-              to="/readers-love"
+              to={localePath("/readers-love")}
               className="text-xs text-slate-500 transition hover:text-[#d6982b]  "
             >
-              পাঠকের ভালোবাসা
+              {t("readersLove", "পাঠকের ভালোবাসা")}
             </Link>
           </div>
         </div>
@@ -229,10 +235,10 @@ export const Footer = () => {
       <button
         type="button"
         onClick={scrollToTop}
-        aria-label="পাতার শুরুতে ফিরুন"
-        title="পাতার শুরুতে ফিরুন"
+        aria-label={t("scrollTop", "পাতার শুরুতে ফিরুন")}
+        title={t("scrollTop", "পাতার শুরুতে ফিরুন")}
         className={cx(
-          "fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center ",
+          "fixed bottom-20 lg:bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center ",
           "bg-white text-slate-700 shadow-lg ring-1 ring-slate-900/10",
           "transition duration-200 hover:-translate-y-0.5 hover:text-[#d6982b] hover:shadow-xl",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C]/40",

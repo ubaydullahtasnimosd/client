@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { useSearchParams } from "react-router-dom";
+import { useTranslation } from "../../locales/i18n";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 
@@ -33,6 +34,7 @@ export const Pagination = ({
   syncUrl = true,
   className = "",
 }) => {
+  const { t } = useTranslation("common");
   const [searchParams, setSearchParams] = useSearchParams();
 
   // URL query parameter ?page=X sync
@@ -163,7 +165,7 @@ export const Pagination = ({
         "flex w-full justify-end items-center mt-8 sm:mt-12",
         className
       )}
-      aria-label="পেজিনেশন কন্ট্রোল"
+      aria-label={t("paginationLabel", "পেজিনেশন কন্ট্রোল")}
     >
       <nav
         aria-label="Pagination"
@@ -179,8 +181,8 @@ export const Pagination = ({
           type="button"
           onClick={() => handlePageClick(currentPage - 1)}
           disabled={isFirstPage || disabled}
-          aria-label="পূর্ববর্তী পৃষ্ঠা"
-          title="পূর্ববর্তী পৃষ্ঠা"
+          aria-label={t("prevPage", "পূর্ববর্তী পৃষ্ঠা")}
+          title={t("prevPage", "পূর্ববর্তী পৃষ্ঠা")}
           className={cx(
             "h-9 w-9 flex items-center justify-center  text-stone-500 transition-all duration-200",
             isFirstPage || disabled
@@ -230,8 +232,8 @@ export const Pagination = ({
           type="button"
           onClick={() => handlePageClick(currentPage + 1)}
           disabled={isLastPage || disabled}
-          aria-label="পরবর্তী পৃষ্ঠা"
-          title="পরবর্তী পৃষ্ঠা"
+          aria-label={t("nextPage", "পরবর্তী পৃষ্ঠা")}
+          title={t("nextPage", "পরবর্তী পৃষ্ঠা")}
           className={cx(
             "h-9 w-9 flex items-center justify-center  transition-all duration-200",
             isLastPage || disabled

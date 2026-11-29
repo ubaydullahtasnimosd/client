@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { baseUrl } from "../constants/env.constants";
+import { useTranslation } from "../locales/i18n";
 import toast from "react-hot-toast";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
@@ -12,6 +13,7 @@ export const CommentModal = ({
   object_id,
   content_type = "book",
 }) => {
+  const { t } = useTranslation("common");
   const dialogRef = useRef(null);
   const nameInputRef = useRef(null);
   const previouslyFocusedRef = useRef(null);
@@ -42,12 +44,12 @@ export const CommentModal = ({
       } catch (error) {
         throw new Error(
           error.response?.data?.message ||
-            "মন্তব্য জমা দেওয়া যায়নি। আবার চেষ্টা করুন।"
+            t("commentSubmitError", "মন্তব্য জমা দেওয়া যায়নি। আবার চেষ্টা করুন।")
         );
       }
     },
     onSuccess: () => {
-      toast.success("মন্তব্য সফলভাবে জমা হয়েছে");
+      toast.success(t("commentSubmitSuccess", "মন্তব্য সফলভাবে জমা হয়েছে"));
       setCommentData({ userName: "", userMessage: "", parent_comment: null });
       setIsModalOpen(false);
       queryClient.invalidateQueries({
@@ -67,7 +69,7 @@ export const CommentModal = ({
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!commentData.userName.trim() || !commentData.userMessage.trim()) {
-      toast.error("নাম ও মন্তব্য দুটিই লিখুন");
+      toast.error(t("commentValidation", "নাম ও মন্তব্য দুটিই লিখুন"));
       return;
     }
     createComment(commentData);

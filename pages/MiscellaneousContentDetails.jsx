@@ -8,6 +8,7 @@ import { DetailPageSkeleton } from "../component/layout/Loading";
 import { SocialMedia } from "../components/layout/SocialMedia";
 import { baseUrl } from "../constants/env.constants";
 import { miscellaneousContentConfigs } from "../constants/miscellaneousContent.constants";
+import { useTranslation } from "../locales/i18n";
 import Time from "../utils/banglaDateFormatter";
 import Title from "../utils/pageTitle";
 import { CommentModal } from "./CommentModal";
@@ -26,6 +27,7 @@ const SectionShell = ({ children, className = "", id }) => (
 );
 
 export const MiscellaneousContentDetails = ({ category }) => {
+  const { t, localePath } = useTranslation("miscellaneous");
   const config = miscellaneousContentConfigs[category] || {
     slug: category,
     title: "বিবিধ রচনা",
@@ -99,11 +101,11 @@ export const MiscellaneousContentDetails = ({ category }) => {
             aria-label="পেজের অবস্থান"
           >
             <Link
-              to={`/miscellaneous/${config.slug}`}
+              to={localePath(`/miscellaneous/${config.slug}`)}
               className="inline-flex items-center gap-1.5 font-medium text-stone-700 hover:text-[#E5A93C]   transition-colors"
             >
               <FiArrowLeft className="h-4 w-4" />
-              <span>{config.title}</span>
+              <span>{t(`categories.${config.slug}.title`, config.title)}</span>
             </Link>
             <span className="text-stone-300 ">/</span>
             <span className="truncate max-w-[240px] sm:max-w-md font-semibold text-stone-900 ">
