@@ -5,7 +5,7 @@ import { FiArrowRight, FiCalendar } from "react-icons/fi";
 import { Link, useSearchParams } from "react-router-dom";
 import { EmptyState } from "../component/layout/EmptyState";
 import { ErrorMessage } from "../component/layout/ErrorMessage";
-import { Loading } from "../component/layout/Loading";
+import { CardGridSkeleton } from "../component/layout/Loading";
 import { Pagination } from "../component/layout/Pagination";
 import { baseUrl } from "../constants/env.constants";
 import Time from "../utils/banglaDateFormatter";
@@ -77,8 +77,10 @@ export const QuranLifeLessons = () => {
 
   if (isLoading) {
     return (
-      <main className="min-h-screen bg-[#f5f5f5]  py-24 flex justify-center items-center">
-        <Loading />
+      <main className="min-h-screen bg-[#f5f5f5] overflow-x-hidden">
+        <SectionShell id="quran-life-lessons" className="bg-[#f5f5f5]">
+          <CardGridSkeleton />
+        </SectionShell>
       </main>
     );
   }

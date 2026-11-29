@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { FiArrowRight, FiRotateCcw, FiSearch } from "react-icons/fi";
 import { Link, useSearchParams } from "react-router-dom";
 import { ErrorMessage } from "../component/layout/ErrorMessage";
-import { Loading } from "../component/layout/Loading";
+import { CardGridSkeleton } from "../component/layout/Loading";
 import { Pagination } from "../component/layout/Pagination";
 import { baseUrl } from "../constants/env.constants";
 import { shortFormatDate } from "../utils/banglaDateFormatter";
@@ -145,8 +145,10 @@ export const Articles = () => {
 
   if (isLoading) {
     return (
-      <main className="min-h-screen bg-[#f5f5f5]  py-24 flex justify-center items-center">
-        <Loading />
+      <main className="min-h-screen bg-[#f5f5f5] overflow-x-hidden">
+        <SectionShell id="articles" className="bg-[#f5f5f5]">
+          <CardGridSkeleton showFilterBar />
+        </SectionShell>
       </main>
     );
   }

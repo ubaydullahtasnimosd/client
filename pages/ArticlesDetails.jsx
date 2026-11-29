@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FiArrowLeft, FiMessageSquare } from "react-icons/fi";
 import { Link, useParams } from "react-router-dom";
 import { ErrorMessage } from "../component/layout/ErrorMessage";
-import { Loading } from "../component/layout/Loading";
+import { DetailPageSkeleton } from "../component/layout/Loading";
 import { SocialMedia } from "../components/layout/SocialMedia";
 import { baseUrl } from "../constants/env.constants";
 import { CommentModal } from "../pages/CommentModal";
@@ -59,8 +59,8 @@ export const ArticlesDetails = () => {
 
   if (isLoading) {
     return (
-      <main className="min-h-screen bg-[#f5f5f5]  py-24 flex justify-center items-center">
-        <Loading />
+      <main className="min-h-screen bg-[#f5f5f5] overflow-x-hidden">
+        <DetailPageSkeleton />
       </main>
     );
   }

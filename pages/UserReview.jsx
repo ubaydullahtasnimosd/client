@@ -5,7 +5,7 @@ import { FiCalendar } from "react-icons/fi";
 import { useSearchParams } from "react-router-dom";
 import { EmptyState } from "../component/layout/EmptyState";
 import { ErrorMessage } from "../component/layout/ErrorMessage";
-import { Loading } from "../component/layout/Loading";
+import { ReviewsGridSkeleton } from "../component/layout/Loading";
 import { Pagination } from "../component/layout/Pagination";
 import { baseUrl } from "../constants/env.constants";
 import Time from "../utils/banglaDateFormatter";
@@ -109,9 +109,7 @@ export const UserReview = () => {
         {/* REVIEWS CONTENT */}
         <div>
           {reviewsLoading ? (
-            <div className="py-16 flex justify-center">
-              <Loading />
-            </div>
+            <ReviewsGridSkeleton />
           ) : reviewsError ? (
             <div className="py-8 max-w-xl mx-auto">
               <ErrorMessage message={reviewsError.message} onRetry={refetchReviews} />

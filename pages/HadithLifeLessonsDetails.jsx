@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FiArrowLeft, FiCalendar, FiMessageSquare } from "react-icons/fi";
 import { Link, useParams } from "react-router-dom";
 import { ErrorMessage } from "../component/layout/ErrorMessage";
-import { Loading } from "../component/layout/Loading";
+import { DetailPageSkeleton } from "../component/layout/Loading";
 import { SocialMedia } from "../components/layout/SocialMedia";
 import { baseUrl } from "../constants/env.constants";
 import Time from "../utils/banglaDateFormatter";
@@ -52,11 +52,9 @@ export const HadithLifeLessonsDetails = () => {
 
   if (isLoading) {
     return (
-      <main className="min-h-screen bg-[#f5f5f5]  py-24">
+      <main className="min-h-screen bg-[#f5f5f5] overflow-x-hidden">
         <Title title="বিস্তারিত তথ্য — উবায়দুল্লাহ তাসনিম" />
-        <div className="max-w-xl mx-auto px-4">
-          <Loading />
-        </div>
+        <DetailPageSkeleton />
       </main>
     );
   }

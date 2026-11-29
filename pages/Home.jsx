@@ -5,7 +5,7 @@ import { HiChevronLeft, HiChevronRight } from "react-icons/hi";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { ErrorMessage } from "../component/layout/ErrorMessage";
-import { Loading } from "../component/layout/Loading";
+import { BookShowcaseSkeleton } from "../component/layout/Loading";
 import { Media } from "../component/layout/Media";
 import { baseUrl } from "../constants/env.constants";
 import Title from "../utils/pageTitle";
@@ -191,9 +191,7 @@ const BookShowcase = ({ books = [], isLoading, isError, error, refetch }) => {
       </div>
 
       {isLoading ? (
-        <div className="py-16 flex justify-center">
-          <Loading />
-        </div>
+        <BookShowcaseSkeleton />
       ) : isError ? (
         <div className="py-12">
           <ErrorMessage message={error?.message} onRetry={refetch} />

@@ -5,7 +5,7 @@ import { FiCalendar, FiHeart } from "react-icons/fi";
 import { useSearchParams } from "react-router-dom";
 import { EmptyState } from "../component/layout/EmptyState";
 import { ErrorMessage } from "../component/layout/ErrorMessage";
-import { Loading } from "../component/layout/Loading";
+import { CardGridSkeleton } from "../component/layout/Loading";
 import { Pagination } from "../component/layout/Pagination";
 import { baseUrl } from "../constants/env.constants";
 import Time from "../utils/banglaDateFormatter";
@@ -109,9 +109,13 @@ export const ReadersLove = () => {
         {/* IMAGES GRID */}
         <div>
           {imagesLoading ? (
-            <div className="py-16 flex justify-center">
-              <Loading />
-            </div>
+            <CardGridSkeleton
+              columns={4}
+              count={8}
+              showHeader={false}
+              aspectClass="aspect-[4/3]"
+              compact
+            />
           ) : imagesError ? (
             <div className="py-8 max-w-xl mx-auto">
               <ErrorMessage message={imagesError.message} onRetry={refetchImages} />

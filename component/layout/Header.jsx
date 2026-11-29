@@ -403,17 +403,24 @@ export const Header = () => {
                     aria-label="বইয়ের নাম দিয়ে অনুসন্ধান করুন"
                   />
                   {isSearching && (
-                    <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                      <div className="h-4 w-4 animate-spin  border-2 border-slate-300 border-t-slate-800  " />
-                    </div>
+                    <div
+                      className="absolute bottom-0 left-0 right-0 h-0.5 skeleton-shimmer"
+                      role="status"
+                      aria-label="অনুসন্ধান করা হচ্ছে"
+                    />
                   )}
                 </form>
-                {(searchResults.length > 0 || noResults) && (
+                {(isSearching || searchResults.length > 0 || noResults) && (
                   <div className={cx(
                     "absolute z-50 mt-2 w-full overflow-hidden  border shadow-lg",
                     "border-slate-200 bg-white  "
                   )}>
-                    {searchResults.length > 0 ? (
+                    {isSearching && searchResults.length === 0 ? (
+                      <div className="p-3 space-y-2.5" role="status" aria-label="অনুসন্ধানের ফলাফল লোড হচ্ছে">
+                        <div className="h-4 w-3/4 skeleton-shimmer" />
+                        <div className="h-4 w-1/2 skeleton-shimmer" />
+                      </div>
+                    ) : searchResults.length > 0 ? (
                       <ul className="max-h-72 overflow-auto py-1" aria-label="অনুসন্ধানের ফলাফল">
                         {searchResults.map((book) => (
                           <li key={book.id}>
@@ -517,17 +524,24 @@ export const Header = () => {
                   aria-label="বইয়ের নাম দিয়ে অনুসন্ধান করুন"
                 />
                 {isSearching && (
-                  <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                    <div className="h-4 w-4 animate-spin  border-2 border-slate-300 border-t-slate-800  " />
-                  </div>
+                  <div
+                    className="absolute bottom-0 left-0 right-0 h-0.5 skeleton-shimmer"
+                    role="status"
+                    aria-label="অনুসন্ধান করা হচ্ছে"
+                  />
                 )}
               </form>
-              {(searchResults.length > 0 || noResults) && (
+              {(isSearching || searchResults.length > 0 || noResults) && (
                 <div className={cx(
                   "absolute z-50 mt-2 w-full overflow-hidden  border shadow-lg",
                   "border-slate-200 bg-white  "
                 )}>
-                  {searchResults.length > 0 ? (
+                  {isSearching && searchResults.length === 0 ? (
+                    <div className="p-3 space-y-2.5" role="status" aria-label="অনুসন্ধানের ফলাফল লোড হচ্ছে">
+                      <div className="h-4 w-3/4 skeleton-shimmer" />
+                      <div className="h-4 w-1/2 skeleton-shimmer" />
+                    </div>
+                  ) : searchResults.length > 0 ? (
                     <ul className="max-h-72 overflow-auto py-1" aria-label="অনুসন্ধানের ফলাফল">
                       {searchResults.map((book) => (
                         <li key={book.id}>
@@ -626,17 +640,24 @@ export const Header = () => {
                       aria-label="বইয়ের নাম দিয়ে অনুসন্ধান করুন"
                     />
                     {isSearching && (
-                      <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                        <div className="h-4 w-4 animate-spin  border-2 border-slate-300 border-t-slate-800  " />
-                      </div>
+                      <div
+                        className="absolute bottom-0 left-0 right-0 h-0.5 skeleton-shimmer"
+                        role="status"
+                        aria-label="অনুসন্ধান করা হচ্ছে"
+                      />
                     )}
                   </form>
-                  {(searchResults.length > 0 || noResults) && (
+                  {(isSearching || searchResults.length > 0 || noResults) && (
                     <div className={cx(
                       "absolute z-50 mt-2 w-full overflow-hidden  border shadow-lg",
                       "border-slate-200 bg-white  "
                     )}>
-                      {searchResults.length > 0 ? (
+                      {isSearching && searchResults.length === 0 ? (
+                        <div className="p-3 space-y-2.5" role="status" aria-label="অনুসন্ধানের ফলাফল লোড হচ্ছে">
+                          <div className="h-4 w-3/4 skeleton-shimmer" />
+                          <div className="h-4 w-1/2 skeleton-shimmer" />
+                        </div>
+                      ) : searchResults.length > 0 ? (
                         <ul className="max-h-72 overflow-auto py-1">
                           {searchResults.map((book) => (
                             <li key={book.id}>

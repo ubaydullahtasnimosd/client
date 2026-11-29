@@ -3,7 +3,7 @@ import axios from "axios";
 import { FiArrowRight, FiBookOpen, FiExternalLink, FiShoppingBag } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { ErrorMessage } from "../component/layout/ErrorMessage";
-import { Loading } from "../component/layout/Loading";
+import { BiographySkeleton } from "../component/layout/Loading";
 import { Media } from "../component/layout/Media";
 import { baseUrl } from "../constants/env.constants";
 import Title from "../utils/pageTitle";
@@ -177,9 +177,7 @@ export const AboutAuthor = () => {
         className="bg-[#f5f5f5]  border-y border-stone-200/60 "
       >
         {isLoading ? (
-          <div className="py-16 flex justify-center">
-            <Loading />
-          </div>
+          <BiographySkeleton />
         ) : isError && !authorData ? (
           <div className="py-10 max-w-xl mx-auto">
             <ErrorMessage message={error?.message} onRetry={refetch} />

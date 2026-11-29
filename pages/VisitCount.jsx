@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { useEffect } from "react";
 import { toast } from "react-hot-toast";
-import { Loading } from "../component/layout/Loading";
+import { VisitCountSkeleton } from "../component/layout/Loading";
 import { baseUrl } from "../constants/env.constants";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
@@ -74,24 +74,7 @@ const VisitCount = () => {
   const shell = "mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10";
 
   if (isLoading) {
-    return (
-      <div className={shell}>
-        <div
-          className={cx(
-            " border p-6 md:p-8 shadow-sm",
-            "border-slate-200/70 bg-white",
-            " "
-          )}
-        >
-          <div className="flex items-center justify-center gap-3">
-            <Loading size="small" />
-            <span className="text-sm text-slate-500 ">
-              Loading...
-            </span>
-          </div>
-        </div>
-      </div>
-    );
+    return <VisitCountSkeleton />;
   }
 
   if (isError) {
